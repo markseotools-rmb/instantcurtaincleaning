@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import CurtainFoldDivider from '../../components/CurtainFoldDivider.astro';
+import PricingBlock from '../../components/PricingBlock.astro';
+import BookingForm from '../../components/BookingForm.astro';
+import { PRICING_BLOCK, SITE_CONFIG } from '../../config/site';
+import { getPageByUrl } from '../../lib/data';
+import { buildBreadcrumbSchema, buildGraphSchema } from '../../lib/schema';
+
+const page = getPageByUrl('/pricing/')!;
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Pricing', url: '/pricing/' },
+];
+
+const schemaJson = buildGraphSchema([buildBreadcrumbSchema(breadcrumbs)]);
+---
+
+<BaseLayout
+  title={page['SEO title']}
+  description={page['Meta description']}
+  canonicalPath={page.URL}
+  schemaJson={schemaJson}
+  status={page.Status}
+  publishGate={page['Publish gate']}
+>
+  <section class="section curtain-pleat-panel">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <span class="section__eyebrow">Starting price</span>
+      <h1>{page.H1}</h1>
+      <p class="lead">
+        {SITE_CONFIG.BRAND} publishes a single starting price for onsite curtain steam cleaning. Because curtain heights, pleat widths, linings, and fabric conditions vary from window to window, your exact total is confirmed in person via an onsite written quote before work starts*.
+      </p>
+    </div>
+  </section>
+
+  <CurtainFoldDivider topColor="#F7F4EF" bottomColor="#EAF4F5" />
+
+  <section class="section section--alt">
+    <div class="container">
+      <PricingBlock showWrittenQuoteLine={true} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid--2">
+      <article class="card">
+        <h2>{PRICING_BLOCK.WRITTEN_QUOTE}</h2>
+        <p>
+          Before any steam cleaning begins, our technician checks each curtain drop, fabric type, lining layer, and access layout in person, then provides an onsite written quote* for your approval.
+        </p>
+        <p class="muted" style="margin-bottom: 0;">{PRICING_BLOCK.MANDATORY_NOTE}</p>
+      </article>
+
+      <article class="card">
+        <h2>How a Booking Is Confirmed</h2>
+        <p>
+          <span class="confirm-tag">[CONFIRM]</span> Confirm exact business booking-confirmation rules (e.g. phone/email confirmation steps, deposit policy if applicable, and arrival window confirmation) from the business before publishing.
+        </p>
+        <h3>Related Policy Documents</h3>
+        <ul>
+          <li>
+            <a href="/terms-and-conditions/">Terms and Conditions</a>
+          </li>
+          <li>
+            <a href="/booking-payment-cancellation-terms/">Booking Payment and Cancellation Terms</a>
+          </li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <BookingForm heading="Request your curtain cleaning visit" />
+    </div>
+  </section>
+</BaseLayout>

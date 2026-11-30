@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import CurtainFoldDivider from '../../../components/CurtainFoldDivider.astro';
+import FaqAccordion from '../../../components/FaqAccordion.astro';
+import BookingForm from '../../../components/BookingForm.astro';
+import { CURTAIN_TYPE_CARDS, SITE_CONFIG } from '../../../config/site';
+import { getPageByUrl } from '../../../lib/data';
+import { buildBreadcrumbSchema, buildFaqSchema, buildGraphSchema } from '../../../lib/schema';
+
+const page = getPageByUrl('/services/curtain-types/')!;
+
+const faqs = [
+  {
+    question: 'How do I find my curtain type?',
+    answer:
+      'Look along the side seam or bottom hem for a sewn-in label, then check whether there is a separate lining layer behind the face fabric and how the heading hangs—such as metal eyelets, pinch pleats, or a sheer gather.',
+  },
+  {
+    question: 'What if there is no fabric label?',
+    answer:
+      'Many custom-made or older curtains have no sewn-in label. Select "Not sure" in the booking form and attach an optional photo if handy; our technician inspects the weave, backing, and seam construction on arrival.',
+  },
+  {
+    question: 'Can mixed curtain types be booked together?',
+    answer:
+      'Yes, most homes mix sheer curtains in living areas with blockout or lined curtains in bedrooms. Enter the total number of curtains on the form and add room notes so we can inspect every style during one visit.',
+  },
+  {
+    question: 'What if a fabric is unsuitable?',
+    answer:
+      'If our onsite check shows brittle sun-damaged fibres, flaking backing, or water-sensitive materials where steam would risk shrinkage or marking, our technician will explain why plainly and exclude those panels before any work starts.',
+  },
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Curtain types we clean', url: '/services/curtain-types/' },
+];
+
+const schemaJson = buildGraphSchema([
+  buildBreadcrumbSchema(breadcrumbs),
+  buildFaqSchema(faqs),
+]);
+---
+
+<BaseLayout
+  title={page['SEO title']}
+  description={page['Meta description']}
+  canonicalPath={page.URL}
+  schemaJson={schemaJson}
+  status={page.Status}
+  publishGate={page['Publish gate']}
+>
+  <section class="section curtain-pleat-panel">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <span class="section__eyebrow">Fabric and heading guide</span>
+      <h1>{page.H1}</h1>
+      <p class="lead">
+        See how sheer, lined, blockout, pleated, eyelet, and heavier curtain fabrics are inspected on the day before any onsite steam cleaning begins.
+      </p>
+      <div class="btn-group">
+        <a href="#booking-form" class="btn btn--cta">Book online</a>
+        <a href={SITE_CONFIG.PHONE_HREF} class="btn btn--primary js-call-link">
+          Call {SITE_CONFIG.PHONE}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CurtainFoldDivider topColor="#F7F4EF" bottomColor="#EAF4F5" />
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="grid grid--2">
+        {
+          CURTAIN_TYPE_CARDS.map((card, index) => (
+            <article class="card" id={card.id}>
+              <span class="badge">Type 0{index + 1}</span>
+              <h2 style="margin-top: 0.75rem; font-size: 1.45rem;">{card.title}</h2>
+              <p>{card.summary}</p>
+              <p class="muted" style="margin-bottom: 1rem;">
+                <strong>What we check on the day:</strong> {card.check}
+              </p>
+              {card.id === 'heavier-fabrics' && (
+                <p style="font-size: 0.9375rem; font-weight: 600; color: var(--color-primary);">
+                  Note: Some heavier or delicate items may not be suitable for onsite steam cleaning after inspection.
+                </p>
+              )}
+              <a href="#booking-form" class="btn btn--outline">
+                Enquire for {card.title.toLowerCase()}
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__eyebrow">Questions</span>
+        <h2>Curtain Type FAQs</h2>
+      </div>
+      <FaqAccordion faqs={faqs} />
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <BookingForm heading="Enquire about your curtain type" />
+    </div>
+  </section>
+</BaseLayout>

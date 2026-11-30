@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SuburbSearch from '../components/SuburbSearch.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<BaseLayout
+  title={`Page Not Found | ${SITE_CONFIG.BRAND}`}
+  description="The page you requested could not be found. Search your Australian suburb or contact our team."
+  canonicalPath="/404.html"
+  forceNoindex={true}
+>
+  <section class="section curtain-pleat-panel">
+    <div class="container">
+      <span class="section__eyebrow">404 — Page not found</span>
+      <h1>Page Not Found</h1>
+      <p class="lead">
+        The address you requested is unavailable or belongs to a suburb page scheduled for Phase 2. Search your suburb below or return to the main pages.
+      </p>
+      <div class="btn-group" style="margin-bottom: 2rem;">
+        <a href="/" class="btn btn--primary">Back to Home</a>
+        <a href="/contact/#booking-form" class="btn btn--cta">Book online</a>
+        <a href={SITE_CONFIG.PHONE_HREF} class="btn btn--outline js-call-link">
+          Call {SITE_CONFIG.PHONE}
+        </a>
+      </div>
+      <SuburbSearch heading="Find your suburb or postcode" />
+    </div>
+  </section>
+</BaseLayout>

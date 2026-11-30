@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import CurtainFoldDivider from '../../../components/CurtainFoldDivider.astro';
+import LinkCards from '../../../components/LinkCards.astro';
+import PricingBlock from '../../../components/PricingBlock.astro';
+import FaqAccordion from '../../../components/FaqAccordion.astro';
+import BookingForm from '../../../components/BookingForm.astro';
+import { CURTAIN_TYPE_CARDS, SITE_CONFIG } from '../../../config/site';
+import { getPageByUrl } from '../../../lib/data';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildGraphSchema,
+  buildServiceSchema,
+} from '../../../lib/schema';
+
+const page = getPageByUrl('/services/onsite-curtain-cleaning/')!;
+
+const faqs = [
+  {
+    question: 'Can curtains be cleaned while they hang?',
+    answer:
+      'Yes, our technicians perform steam cleaning onsite while your curtains remain suspended on their track or rod. Before work starts, we check the fabric face, backing, seams, and hardware so delicate or sun-weakened curtains are handled appropriately.',
+  },
+  {
+    question: 'Is steam suitable for every fabric?',
+    answer:
+      'No, some heavy, vintage, or water-sensitive fabrics may not be suitable for steam cleaning. We inspect every curtain on the day and point out any suitability limits before giving an onsite written quote* or starting work.',
+  },
+  {
+    question: 'How long should I allow for drying?',
+    answer:
+      '[CONFIRM] Typical onsite drying timeframes depend on fabric weight, lining layers, room airflow, and local humidity; exact business guidance will be added once confirmed with the team.',
+  },
+  {
+    question: 'What marks may stay?',
+    answer:
+      'Permanent sun fade, bleached backing coatings, dye transfer, old water rings, and torn fibres may not lift during cleaning. Our technician inspects visible marks on arrival and notes realistic expectations prior to quoting.',
+  },
+  {
+    question: 'Do I need to move furniture?',
+    answer:
+      'Yes, moving small items, plants, lamps, and breakables away from the window sill and floor drop helps our technician reach the full length of each curtain cleanly and safely around your furnishings.',
+  },
+  {
+    question: 'How do I book?',
+    answer:
+      'Call us on ' +
+      SITE_CONFIG.PHONE +
+      ' or fill in the booking enquiry form below with your suburb, postcode, curtain count, curtain type, preferred date, and optional photos.',
+  },
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Onsite curtain cleaning', url: '/services/onsite-curtain-cleaning/' },
+];
+
+const schemaJson = buildGraphSchema([
+  buildBreadcrumbSchema(breadcrumbs),
+  buildServiceSchema('Onsite Curtain Steam Cleaning', '/services/onsite-curtain-cleaning/', 'Australia'),
+  buildFaqSchema(faqs),
+]);
+
+const curtainCards = CURTAIN_TYPE_CARDS.map((card) => ({
+  title: card.title,
+  description: card.summary,
+  url: '/services/curtain-types/',
+}));
+
+const visitSteps = [
+  { title: '1. Enquiry', text: 'Share your suburb, number of curtains, fabric style, and preferred visit window.' },
+  { title: '2. Booking confirmation', text: 'Our team arranges an appointment slot and confirms parking or building access needs.' },
+  { title: '3. Arrival and inspection', text: 'Your technician checks fabric condition, linings, headings, and marks before quoting.' },
+  { title: '4. Onsite written quote*', text: 'Receive an itemised written quote* onsite before cleaning work commences.' },
+  { title: '5. Steam clean while hanging', text: 'Approved curtains are steam cleaned in place on the track or rod and checked at finish.' },
+];
+
+const prepItems = [
+  'Clear the window area so the technician can reach the full drop and heading.',
+  'Move breakables, ornaments, and electronics away from window ledges and hems.',
+  'Secure pets in another room while equipment and hoses are in use.',
+  'Point out any existing marks, sun wear, or loose hooks before work begins.',
+  'Share lift, building intercom, and parking details when booking.',
+];
+---
+
+<BaseLayout
+  title={page['SEO title']}
+  description={page['Meta description']}
+  canonicalPath={page.URL}
+  schemaJson={schemaJson}
+  status={page.Status}
+  publishGate={page['Publish gate']}
+>
+  <section class="section curtain-pleat-panel">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <span class="section__eyebrow">Core service</span>
+      <h1>{page.H1}</h1>
+      <p class="lead">
+        Onsite curtain steam cleaning takes place directly inside your home or commercial property while your curtains remain hanging. There is no unhooking, bundling, or waiting without window coverings—our technicians assess each curtain in place and provide a written quote before work starts*.
+      </p>
+      <div class="btn-group">
+        <a href="#booking-form" class="btn btn--cta">Book online</a>
+        <a href={SITE_CONFIG.PHONE_HREF} class="btn btn--primary js-call-link">
+          Call {SITE_CONFIG.PHONE}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CurtainFoldDivider topColor="#F7F4EF" bottomColor="#EAF4F5" />
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="prose-card">
+        <h2>What Does Onsite Curtain Cleaning Include?</h2>
+        <p>
+          Onsite curtain cleaning includes an in-person fabric and hardware inspection, targeted treatment along dust-prone hems and pleats where appropriate, and controlled steam extraction while your curtains remain suspended on their tracks or rods. Before any equipment touches your window furnishings, a technician checks the fabric label if present, inspects backing coatings and lining seams, and identifies existing sun damage, water rings, or loose hooks. You then receive an onsite written quote* outlining the scope for every window. <span class="confirm-tag">[CONFIRM]</span> Confirm exact inclusions, pre-vacuuming, or spot-treatment steps with the business before publishing.
+        </p>
+        <p style="margin-bottom: 0;">
+          Our visits suit residential homes, apartments, and commercial properties where removing multi-drop drapes would disrupt privacy or damage stiff headings. Where a fabric is too fragile or unsuitable for moisture, the technician advises plainly during the initial check before work proceeds.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__eyebrow">Fabrics and headings</span>
+        <h2>Curtain Types Cleaned Onsite</h2>
+        <p>
+          Explore fabric-specific checks on our{' '}
+          <a href="/services/curtain-types/">curtain types page</a>.
+        </p>
+      </div>
+      <LinkCards items={curtainCards} columns={3} />
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__eyebrow">Step by step</span>
+        <h2>How the Visit Works</h2>
+      </div>
+      <div class="grid grid--3">
+        {
+          visitSteps.map((step) => (
+            <div class="card">
+              <h3>{step.title}</h3>
+              <p style="margin-bottom: 0;">{step.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__eyebrow">Pricing</span>
+        <h2>Starting Price and Written Quote</h2>
+      </div>
+      <PricingBlock showWrittenQuoteLine={true} linkToPricing={true} />
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__eyebrow">Before arrival</span>
+        <h2>Preparation Checklist</h2>
+      </div>
+      <ul class="checklist">
+        {prepItems.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__eyebrow">Questions</span>
+        <h2>Onsite Cleaning FAQs</h2>
+      </div>
+      <FaqAccordion faqs={faqs} />
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <BookingForm heading="Arrange an onsite curtain cleaning visit" />
+    </div>
+  </section>
+</BaseLayout>

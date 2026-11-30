@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import CurtainFoldDivider from '../../components/CurtainFoldDivider.astro';
+import BookingForm from '../../components/BookingForm.astro';
+import { SITE_CONFIG } from '../../config/site';
+import { getPageByUrl } from '../../lib/data';
+import { buildBreadcrumbSchema, buildGraphSchema } from '../../lib/schema';
+
+const page = getPageByUrl('/contact/')!;
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Contact and booking', url: '/contact/' },
+];
+
+const schemaJson = buildGraphSchema([buildBreadcrumbSchema(breadcrumbs)]);
+---
+
+<BaseLayout
+  title={page['SEO title']}
+  description={page['Meta description']}
+  canonicalPath={page.URL}
+  schemaJson={schemaJson}
+  status={page.Status}
+  publishGate={page['Publish gate']}
+>
+  <section class="section curtain-pleat-panel">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <span class="section__eyebrow">Phone or online enquiry</span>
+      <h1>{page.H1}</h1>
+      <p class="lead">
+        Most bookings are arranged quickly by phone. Call our team directly, or send the online booking form below with your suburb, curtain count, curtain type, preferred date, and optional photos.
+      </p>
+
+      <div class="contact-options grid grid--2">
+        <div class="card">
+          <h2>Call Our Team</h2>
+          <p>Speak directly with our booking team to discuss your rooms and timing.</p>
+          <a href={SITE_CONFIG.PHONE_HREF} class="btn btn--cta js-call-link">
+            Call {SITE_CONFIG.PHONE}
+          </a>
+        </div>
+
+        <div class="card">
+          <h2>Email Enquiries</h2>
+          <p>Send written questions or photo attachments anytime by email.</p>
+          <a href={`mailto:${SITE_CONFIG.EMAIL}`} class="btn btn--outline">
+            {SITE_CONFIG.EMAIL}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CurtainFoldDivider topColor="#F7F4EF" bottomColor="#EAF4F5" />
+
+  <section class="section section--alt">
+    <div class="container">
+      <BookingForm
+        heading="Online booking and enquiry form"
+        intro="Fill in your details below. Submitting requires ticking both policy terms links below the submit button."
+      />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-options {
+    margin-top: 1.5rem;
+  }
+</style>

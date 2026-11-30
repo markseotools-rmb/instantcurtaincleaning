@@ -1,0 +1,72 @@
+---
+import { PRICING_BLOCK } from '../config/site';
+
+interface Props {
+  showWrittenQuoteLine?: boolean;
+  linkToPricing?: boolean;
+}
+
+const { showWrittenQuoteLine = false, linkToPricing = false } = Astro.props;
+---
+
+<div class="pricing-block">
+  <div class="pricing-block__top">
+    <p class="pricing-block__headline">{PRICING_BLOCK.HEADLINE}</p>
+    {showWrittenQuoteLine && (
+      <p class="pricing-block__quote">{PRICING_BLOCK.WRITTEN_QUOTE}</p>
+    )}
+    {linkToPricing && (
+      <p class="pricing-block__link">
+        <a href="/pricing/">View pricing details</a>
+      </p>
+    )}
+  </div>
+  <p class="pricing-block__note">{PRICING_BLOCK.MANDATORY_NOTE}</p>
+</div>
+
+<style>
+  .pricing-block {
+    background-color: var(--color-card);
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pricing-block__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .pricing-block__headline {
+    font-family: var(--font-serif);
+    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 0;
+  }
+
+  .pricing-block__quote {
+    font-weight: 700;
+    color: var(--color-secondary);
+    margin: 0;
+  }
+
+  .pricing-block__link {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .pricing-block__note {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--color-text);
+  }
+</style>

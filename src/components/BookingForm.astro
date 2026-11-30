@@ -1,0 +1,488 @@
+---
+import { SITE_CONFIG } from '../config/site';
+
+interface Props {
+  heading?: string;
+  intro?: string;
+  id?: string;
+  prefillSuburb?: string;
+  prefillPostcode?: string;
+  stateLabel?: string;
+  regionLabel?: string;
+}
+
+const {
+  heading = 'Send your curtain cleaning enquiry',
+  intro = 'Enter your details below or call us directly to arrange an onsite curtain steam cleaning visit.',
+  id = 'booking-form',
+  prefillSuburb = '',
+  prefillPostcode = '',
+  stateLabel = '',
+  regionLabel = '',
+} = Astro.props;
+
+const formUid = `${id}-${Math.random().toString(36).slice(2, 7)}`;
+---
+
+<div
+  class="booking-card"
+  id={id}
+  data-state={stateLabel}
+  data-region={regionLabel}
+  data-endpoint={SITE_CONFIG.CRM_ENDPOINT}
+>
+  <div class="booking-card__head">
+    <h2>{heading}</h2>
+    <p>{intro}</p>
+    <div class="btn-group">
+      <a href={SITE_CONFIG.PHONE_HREF} class="btn btn--primary js-call-link">
+        Call {SITE_CONFIG.PHONE}
+      </a>
+    </div>
+  </div>
+
+  <form class="booking-form js-booking-form" novalidate data-form-uid={formUid}>
+    <!-- Honeypot field for spam protection -->
+    <div class="hp-field" aria-hidden="true">
+      <label for={`${formUid}-website`}>Leave this blank</label>
+      <input type="text" id={`${formUid}-website`} name="website_url" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <input type="hidden" name="page_url" class="js-page-url" value="" />
+    <input type="hidden" name="selected_state" class="js-state-input" value={stateLabel} />
+    <input type="hidden" name="selected_region" class="js-region-input" value={regionLabel} />
+
+    <div class="form-grid">
+      <div class="form-field">
+        <label for={`${formUid}-name`}>Name <span aria-hidden="true">*</span></label>
+        <input id={`${formUid}-name`} name="name" type="text" required autocomplete="name" />
+      </div>
+
+      <div class="form-field">
+        <label for={`${formUid}-phone`}>Phone <span aria-hidden="true">*</span></label>
+        <input id={`${formUid}-phone`} name="phone" type="tel" required autocomplete="tel" />
+      </div>
+
+      <div class="form-field">
+        <label for={`${formUid}-email`}>Email <span aria-hidden="true">*</span></label>
+        <input id={`${formUid}-email`} name="email" type="email" required autocomplete="email" />
+      </div>
+
+      <div class="form-field form-field--autocomplete">
+        <label for={`${formUid}-suburb`}>Suburb <span aria-hidden="true">*</span></label>
+        <input
+          id={`${formUid}-suburb`}
+          name="suburb"
+          type="text"
+          required
+          value={prefillSuburb}
+          autocomplete="off"
+          class="js-suburb-autocomplete"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls={`${formUid}-suburb-list`}
+          placeholder="Start typing suburb or postcode"
+        />
+        <ul
+          id={`${formUid}-suburb-list`}
+          class="autocomplete-list js-suburb-suggestions"
+          role="listbox"
+          hidden
+        ></ul>
+      </div>
+
+      <div class="form-field">
+        <label for={`${formUid}-postcode`}>Postcode <span aria-hidden="true">*</span></label>
+        <input
+          id={`${formUid}-postcode`}
+          name="postcode"
+          type="text"
+          inputmode="numeric"
+          pattern="[0-9]{4}"
+          maxlength="4"
+          required
+          value={prefillPostcode}
+          class="js-postcode-input"
+          autocomplete="postal-code"
+        />
+      </div>
+
+      <div class="form-field">
+        <label for={`${formUid}-count`}>Number of curtains <span aria-hidden="true">*</span></label>
+        <input
+          id={`${formUid}-count`}
+          name="number_of_curtains"
+          type="number"
+          min="1"
+          max="200"
+          required
+          placeholder="e.g. 4"
+        />
+      </div>
+
+      <div class="form-field">
+        <label for={`${formUid}-type`}>Curtain type <span aria-hidden="true">*</span></label>
+        <select id={`${formUid}-type`} name="curtain_type" required>
+          <option value="">Select curtain type</option>
+          <option value="Sheer and voile">Sheer and voile</option>
+          <option value="Lined">Lined</option>
+          <option value="Blockout">Blockout</option>
+          <option value="Drapes and pleated">Drapes and pleated</option>
+          <option value="Eyelet and ring-top">Eyelet and ring-top</option>
+          <option value="Not sure">Not sure</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for={`${formUid}-date`}>Preferred date</label>
+        <input id={`${formUid}-date`} name="preferred_date" type="date" />
+      </div>
+
+      <div class="form-field form-field--full">
+        <label for={`${formUid}-notes`}>Notes (access, parking, rooms, or marks)</label>
+        <textarea id={`${formUid}-notes`} name="notes" rows="3"></textarea>
+      </div>
+
+      <div class="form-field form-field--full">
+        <label for={`${formUid}-photo`}>Optional photo (max 10 MB)</label>
+        <input id={`${formUid}-photo`} name="photo" type="file" accept="image/*" />
+      </div>
+    </div>
+
+    <div class="form-submit-area js-form-submit-area">
+      <button type="submit" class="btn btn--cta btn--submit">
+        Book online — send enquiry
+      </button>
+    </div>
+
+    <!-- Required Terms checkbox placed directly below the submit area -->
+    <div class="form-terms">
+      <label class="form-terms__label" for={`${formUid}-terms`}>
+        <input
+          type="checkbox"
+          id={`${formUid}-terms`}
+          name="accept_terms"
+          required
+          class="js-terms-checkbox"
+        />
+        <span>
+          I accept the <a href="/terms-and-conditions/">Terms and Conditions</a> and the{' '}
+          <a href="/booking-payment-cancellation-terms/">Booking Payment Cancellation Terms</a>.
+        </span>
+      </label>
+    </div>
+
+    <div class="form-error js-form-error" role="alert" hidden></div>
+  </form>
+</div>
+
+<script is:inline>
+  (function () {
+    let suburbsPromise = null;
+    function loadSuburbs() {
+      if (!suburbsPromise) {
+        suburbsPromise = fetch('/data/suburbs-search.json')
+          .then((r) => (r.ok ? r.json() : []))
+          .catch(() => []);
+      }
+      return suburbsPromise;
+    }
+
+    function pushAnalytics(eventName, payload) {
+      if (Array.isArray(window.dataLayer)) {
+        window.dataLayer.push(Object.assign({ event: eventName }, payload));
+      }
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, payload);
+      }
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const paramSuburb = params.get('suburb') || '';
+    const paramPostcode = params.get('postcode') || '';
+
+    document.querySelectorAll('.js-booking-form').forEach((form) => {
+      const card = form.closest('.booking-card');
+      const endpoint = card ? card.getAttribute('data-endpoint') || '' : '';
+      const pageUrlInput = form.querySelector('.js-page-url');
+      if (pageUrlInput) pageUrlInput.value = window.location.href;
+
+      const suburbInput = form.querySelector('.js-suburb-autocomplete');
+      const postcodeInput = form.querySelector('.js-postcode-input');
+      const stateInput = form.querySelector('.js-state-input');
+      const regionInput = form.querySelector('.js-region-input');
+      const suggestionList = form.querySelector('.js-suburb-suggestions');
+      const checkbox = form.querySelector('.js-terms-checkbox');
+      const errorBox = form.querySelector('.js-form-error');
+
+      if (paramSuburb && suburbInput && !suburbInput.value) {
+        suburbInput.value = paramSuburb;
+      }
+      if (paramPostcode && postcodeInput && !postcodeInput.value) {
+        postcodeInput.value = paramPostcode;
+      }
+
+      let started = false;
+      form.addEventListener(
+        'focusin',
+        () => {
+          if (!started) {
+            started = true;
+            pushAnalytics('form_start', {
+              state: stateInput ? stateInput.value : '',
+              region: regionInput ? regionInput.value : '',
+              suburb: suburbInput ? suburbInput.value : '',
+            });
+          }
+        },
+        { passive: true }
+      );
+
+      if (suburbInput && suggestionList) {
+        suburbInput.addEventListener('input', async () => {
+          const q = suburbInput.value.trim().toLowerCase();
+          if (q.length < 2) {
+            suggestionList.hidden = true;
+            suggestionList.innerHTML = '';
+            suburbInput.setAttribute('aria-expanded', 'false');
+            return;
+          }
+          const rows = await loadSuburbs();
+          const matches = rows
+            .filter(
+              (item) =>
+                item.suburb.toLowerCase().includes(q) ||
+                (item.postcode && item.postcode.startsWith(q))
+            )
+            .slice(0, 8);
+
+          if (matches.length === 0) {
+            suggestionList.hidden = true;
+            suggestionList.innerHTML = '';
+            suburbInput.setAttribute('aria-expanded', 'false');
+            return;
+          }
+
+          suggestionList.innerHTML = '';
+          matches.forEach((item) => {
+            const li = document.createElement('li');
+            li.setAttribute('role', 'option');
+            li.tabIndex = 0;
+            li.className = 'autocomplete-item';
+            li.textContent = `${item.suburb}, ${item.state}${item.postcode ? ' ' + item.postcode : ''}`;
+            li.addEventListener('click', () => {
+              suburbInput.value = item.suburb;
+              if (postcodeInput && item.postcode) postcodeInput.value = item.postcode;
+              if (stateInput) stateInput.value = item.state;
+              if (regionInput) regionInput.value = item.region;
+              suggestionList.hidden = true;
+              suburbInput.setAttribute('aria-expanded', 'false');
+            });
+            li.addEventListener('keydown', (ev) => {
+              if (ev.key === 'Enter') {
+                ev.preventDefault();
+                li.click();
+              }
+            });
+            suggestionList.appendChild(li);
+          });
+          suggestionList.hidden = false;
+          suburbInput.setAttribute('aria-expanded', 'true');
+        });
+
+        document.addEventListener('click', (ev) => {
+          if (!form.contains(ev.target)) {
+            suggestionList.hidden = true;
+            suburbInput.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        if (errorBox) {
+          errorBox.hidden = true;
+          errorBox.textContent = '';
+        }
+
+        const hp = form.querySelector('input[name="website_url"]');
+        if (hp && hp.value.trim() !== '') {
+          return;
+        }
+
+        if (!checkbox || !checkbox.checked) {
+          if (errorBox) {
+            errorBox.textContent =
+              'Please tick the Terms and Conditions and Booking Payment Cancellation Terms checkbox below the submit button before sending your enquiry.';
+            errorBox.hidden = false;
+          }
+          if (checkbox) checkbox.focus();
+          return;
+        }
+
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        pushAnalytics('form_submit', {
+          state: stateInput ? stateInput.value : '',
+          region: regionInput ? regionInput.value : '',
+          suburb: suburbInput ? suburbInput.value : '',
+        });
+
+        if (endpoint) {
+          try {
+            const fd = new FormData(form);
+            const res = await fetch(endpoint, { method: 'POST', body: fd });
+            if (!res.ok) throw new Error('Submission request failed');
+          } catch (err) {
+            if (errorBox) {
+              errorBox.textContent =
+                'Your enquiry could not be sent online right now. Please call us directly on 485934146.';
+              errorBox.hidden = false;
+            }
+            return;
+          }
+        }
+
+        window.location.assign('/thank-you/');
+      });
+    });
+  })();
+</script>
+
+<style>
+  .booking-card {
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    box-shadow: var(--shadow-md);
+  }
+
+  .booking-card__head {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem 1.25rem;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    position: relative;
+  }
+
+  .form-field--full {
+    grid-column: 1 / -1;
+  }
+
+  .form-field label {
+    font-weight: 600;
+    font-size: var(--text-sm);
+    color: var(--color-primary);
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    font: inherit;
+    font-size: 1rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #B7C4CE;
+    border-radius: var(--radius-sm);
+    background-color: #FFFFFF;
+    color: var(--color-text);
+  }
+
+  .autocomplete-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    margin: 0.25rem 0 0;
+    padding: 0.25rem 0;
+    list-style: none;
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+    max-height: 240px;
+    overflow-y: auto;
+  }
+
+  .autocomplete-item {
+    padding: 0.6rem 0.85rem;
+    cursor: pointer;
+    font-size: var(--text-sm);
+  }
+
+  .autocomplete-item:hover,
+  .autocomplete-item:focus {
+    background-color: var(--color-alt);
+    color: var(--color-primary);
+  }
+
+  .form-submit-area {
+    margin-top: 1.5rem;
+  }
+
+  .btn--submit {
+    width: 100%;
+    max-width: 24rem;
+    padding-block: 0.95rem;
+    font-size: 1.05rem;
+  }
+
+  .form-terms {
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    background-color: var(--color-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .form-terms__label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+
+  .form-terms__label input {
+    margin-top: 0.25rem;
+    width: 1.15rem;
+    height: 1.15rem;
+    flex-shrink: 0;
+    accent-color: var(--color-primary);
+  }
+
+  .form-error {
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    background-color: var(--color-error-bg);
+    border: 1px solid var(--color-error);
+    border-radius: var(--radius-sm);
+    color: var(--color-error);
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+</style>

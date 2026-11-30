@@ -1,0 +1,51 @@
+---
+import { getGalleryItems, getReviews } from '../lib/data';
+
+interface Props {
+  mode: 'gallery' | 'reviews';
+  title?: string;
+}
+
+const { mode, title } = Astro.props;
+const galleryItems = mode === 'gallery' ? getGalleryItems() : [];
+const reviews = mode === 'reviews' ? getReviews() : [];
+const hasItems = mode === 'gallery' ? galleryItems.length > 0 : reviews.length > 0;
+---
+
+{hasItems && (
+  <section class="section">
+    <div class="container">
+      {title && <h2>{title}</h2>}
+      {mode === 'gallery' && (
+        <div class="grid grid--3">
+          {galleryItems.map((item) => (
+            <figure class="card">
+              <img
+                src={item.afterSrc}
+                alt={item.alt}
+                loading="lazy"
+                width="640"
+                height="480"
+              />
+              <figcaption class="muted">
+                {item.curtainType} — {item.suburb}, {item.state}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+      {mode === 'reviews' && (
+        <div class="grid grid--3">
+          {reviews.map((rev) => (
+            <blockquote class="card">
+              <p>"{rev.quote}"</p>
+              <footer class="muted">
+                {rev.name} — {rev.suburb}, {rev.state} ({rev.date})
+              </footer>
+            </blockquote>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+)}

@@ -1,0 +1,264 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import CurtainFoldDivider from '../components/CurtainFoldDivider.astro';
+import PricingBlock from '../components/PricingBlock.astro';
+import SuburbSearch from '../components/SuburbSearch.astro';
+import ProofSlots from '../components/ProofSlots.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import BookingForm from '../components/BookingForm.astro';
+import LinkCards from '../components/LinkCards.astro';
+import { CURTAIN_TYPE_CARDS, SITE_CONFIG, STATE_DIRECTORY } from '../config/site';
+import { getPageByUrl } from '../lib/data';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildGraphSchema,
+  buildLocalBusinessSchema,
+  buildServiceSchema,
+} from '../lib/schema';
+
+const page = getPageByUrl('/')!;
+
+const faqs = [
+  {
+    question: 'Do curtains need to come down?',
+    answer:
+      'No, our technicians clean curtains while they hang on the rod or track at your home or workplace. Each fabric and lining is inspected first on the day to check whether onsite steam cleaning suits the curtain condition and heading hardware.',
+  },
+  {
+    question: 'Which curtains are cleaned onsite?',
+    answer:
+      'We inspect and clean sheer and voile curtains, lined curtains, coated blockout curtains, pleated drapes, and eyelet or ring-top curtains while they hang. Heavier fabrics such as velvet or interlined drapes are assessed on the day before any work starts.',
+  },
+  {
+    question: 'How do I book?',
+    answer:
+      'You can call our team directly or send an enquiry through the booking form on this website. Share your suburb, postcode, curtain count, curtain type, preferred date, and any access notes or optional photos so we can arrange your visit.',
+  },
+  {
+    question: 'How should I prepare?',
+    answer:
+      'Clear the space directly around each window, move breakable items or small furniture away from the hems, secure pets in another area, and point out any existing sun wear, tears, or marks when the technician arrives. Share parking and lift details beforehand.',
+  },
+  {
+    question: 'Is a written quote provided before work starts*?',
+    answer:
+      'Yes, an onsite written quote is provided before any steam cleaning begins so you can review the scope for your curtains in person. All prices and quotes remain subject to our Terms and Conditions and the conditions note shown on this page.',
+  },
+  {
+    question: 'Where are the cancellation terms?',
+    answer:
+      'Our Booking Payment and Cancellation Terms are published on their own dedicated page linked from the policy menu and directly under every booking form submit area. Please read those terms and our general Terms and Conditions before sending an enquiry.',
+  },
+];
+
+const breadcrumbs = [{ name: 'Home', url: '/' }];
+
+const schemaJson = buildGraphSchema([
+  buildBreadcrumbSchema(breadcrumbs),
+  buildLocalBusinessSchema(),
+  buildServiceSchema('Onsite Curtain Steam Cleaning', '/', 'Australia'),
+  buildFaqSchema(faqs),
+]);
+
+const curtainCards = CURTAIN_TYPE_CARDS.map((card) => ({
+  title: card.title,
+  description: card.summary,
+  url: '/services/curtain-types/',
+}));
+
+const stateCards = STATE_DIRECTORY.map((st) => ({
+  title: st.name,
+  badge: st.code,
+  description: 'State hub scheduled for Phase 2. Use the suburb search below to send an enquiry.',
+  url: st.url,
+}));
+
+const visitSteps = [
+  {
+    num: '01',
+    title: 'Send your enquiry',
+    text: 'Call us or submit your suburb, curtain count, curtain style, and preferred visit date.',
+  },
+  {
+    num: '02',
+    title: 'Arrival and fabric check',
+    text: 'A technician arrives at the arranged time and inspects linings, headings, coatings, and hems.',
+  },
+  {
+    num: '03',
+    title: 'Onsite steam cleaning',
+    text: 'Suitable curtains are steam cleaned in place while hanging, with no need to unhook tracks.',
+  },
+  {
+    num: '04',
+    title: 'Final walk-through',
+    text: 'Once cleaning wraps up, we check the drop and folds with you before leaving your room tidy.',
+  },
+];
+---
+
+<BaseLayout
+  title={page['SEO title']}
+  description={page['Meta description']}
+  canonicalPath={page.URL}
+  schemaJson={schemaJson}
+  status={page.Status}
+  publishGate={page['Publish gate']}
+>
+  <section class="section curtain-pleat-panel">
+    <div class="container hero-grid">
+      <div>
+        <Breadcrumb items={breadcrumbs} />
+        <span class="section__eyebrow">Onsite across Australia</span>
+        <h1>{page.H1}</h1>
+        <p class="lead">
+          {SITE_CONFIG.BRAND} brings onsite curtain steam cleaning directly to Australian homes and workplaces. Our technicians clean sheer, lined, blockout, pleated, and ring-top curtains right where they hang, inspecting every fabric first and providing an onsite written quote before any work begins*.
+        </p>
+        <div class="btn-group">
+          <a href="#booking-form" class="btn btn--cta">Book online</a>
+          <a href={SITE_CONFIG.PHONE_HREF} class="btn btn--primary js-call-link">
+            Call {SITE_CONFIG.PHONE}
+          </a>
+        </div>
+      </div>
+
+      <div class="card hero-media-placeholder">
+        <p class="badge">Hero media slot</p>
+        <p>
+          [PLACEHOLDER] Real onsite curtain steam cleaning photo to be supplied by the business. Stock photos are excluded by project rules.
+        </p>
+        <ul class="hero-highlights">
+          <li>Cleaned while hanging on rods or tracks</li>
+          <li>Homes, apartments, and commercial spaces</li>
+          <li>Onsite written quote before work starts*</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CurtainFoldDivider topColor="#F7F4EF" bottomColor="#EAF4F5" />
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__eyebrow">Curtain styles</span>
+        <h2>Which Curtains Do We Clean?</h2>
+        <p>
+          Every curtain style responds differently to moisture and heat. Select a style below to read what we inspect on the day.
+        </p>
+      </div>
+      <LinkCards items={curtainCards} columns={3} />
+    </div>
+  </section>
+
+  <CurtainFoldDivider topColor="#EAF4F5" bottomColor="#F7F4EF" />
+
+  <section class="section">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__eyebrow">The visit</span>
+        <h2>How Does an Onsite Visit Work?</h2>
+        <p>
+          From booking to finish, curtains stay suspended in your rooms.{' '}
+          <a href="/how-it-works/">Read how an onsite visit works</a>.
+        </p>
+      </div>
+      <div class="grid grid--4">
+        {
+          visitSteps.map((step) => (
+            <article class="card">
+              <span class="badge">Step {step.num}</span>
+              <h3 style="margin-top: 0.75rem;">{step.title}</h3>
+              <p style="margin-bottom: 0;">{step.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__eyebrow">Pricing</span>
+        <h2>Transparent Starting Price</h2>
+      </div>
+      <PricingBlock showWrittenQuoteLine={true} linkToPricing={true} />
+    </div>
+  </section>
+
+  <CurtainFoldDivider topColor="#EAF4F5" bottomColor="#F7F4EF" />
+
+  <section class="section">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__eyebrow">Coverage</span>
+        <h2>Find Your Suburb</h2>
+        <p>
+          Search 2,580 Australian suburbs and postcodes below, or visit{' '}
+          <a href="/curtain-cleaning/">all service areas</a>.
+        </p>
+      </div>
+      <div style="margin-bottom: 2rem;">
+        <SuburbSearch />
+      </div>
+      <LinkCards items={stateCards} columns={3} />
+    </div>
+  </section>
+
+  <ProofSlots mode="gallery" title="Before and After Gallery" />
+  <ProofSlots mode="reviews" title="Customer Reviews" />
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__eyebrow">Common questions</span>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <FaqAccordion faqs={faqs} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <BookingForm
+        heading="Ready to book your curtain clean?"
+        intro="Call our team directly or send your curtain details below for an onsite visit."
+      />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.9fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .hero-media-placeholder {
+    background-color: var(--color-card);
+    border-style: dashed;
+    border-width: 2px;
+    border-color: var(--color-secondary);
+  }
+
+  .hero-highlights {
+    padding-left: 1.2rem;
+    margin: 0.75rem 0 0;
+    display: grid;
+    gap: 0.45rem;
+    font-size: var(--text-sm);
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

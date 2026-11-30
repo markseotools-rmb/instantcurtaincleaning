@@ -1,0 +1,75 @@
+---
+import { isRouteAvailable } from '../lib/data';
+
+export interface LinkCardItem {
+  title: string;
+  description?: string;
+  url: string;
+  badge?: string;
+}
+
+interface Props {
+  items: LinkCardItem[];
+  columns?: 2 | 3 | 4;
+}
+
+const { items, columns = 3 } = Astro.props;
+const gridClass = columns === 2 ? 'grid grid--2' : columns === 4 ? 'grid grid--4' : 'grid grid--3';
+---
+
+<div class={gridClass}>
+  {
+    items.map((item) => {
+      const active = isRouteAvailable(item.url);
+      return active ? (
+        <a href={item.url} class="card card--interactive link-card">
+          <div class="link-card__head">
+            <h3 class="link-card__title">{item.title}</h3>
+            {item.badge && <span class="badge">{item.badge}</span>}
+          </div>
+          {item.description && <p class="link-card__desc">{item.description}</p>}
+        </a>
+      ) : (
+        <div class="card link-card link-card--plain">
+          <div class="link-card__head">
+            <h3 class="link-card__title">{item.title}</h3>
+            {item.badge && <span class="badge">{item.badge}</span>}
+          </div>
+          {item.description && <p class="link-card__desc">{item.description}</p>}
+        </div>
+      );
+    })
+  }
+</div>
+
+<style>
+  .link-card {
+    text-decoration: none;
+    color: var(--color-text);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .link-card__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .link-card__title {
+    font-size: 1.15rem;
+    margin: 0;
+  }
+
+  .link-card--plain {
+    background-color: #FCFBF8;
+  }
+
+  .link-card__desc {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+</style>

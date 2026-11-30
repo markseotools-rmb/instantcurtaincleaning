@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PricingBlock from '../../components/PricingBlock.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import LinkCards from '../../components/LinkCards.astro';
+import BookingForm from '../../components/BookingForm.astro';
+import { SITE_CONFIG } from '../../config/site';
+
+const swatches = Object.entries(SITE_CONFIG.COLOURS);
+---
+
+<BaseLayout
+  title={`Design Tokens and Style Preview | ${SITE_CONFIG.BRAND}`}
+  description="Internal design token and component state preview."
+  canonicalPath="/style-guide/"
+  forceNoindex={true}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section__eyebrow">Build Step 3</span>
+      <h1>Design Tokens and Component States</h1>
+      <p class="lead">Preview page showing colour tokens, typography, buttons, cards, pricing block, accordion, and form validation state.</p>
+
+      <h2>Colour Tokens</h2>
+      <div class="grid grid--4" style="margin-bottom: 2.5rem;">
+        {
+          swatches.map(([key, hex]) => (
+            <div class="card">
+              <div style={`height: 48px; border-radius: 6px; background: ${hex}; border: 1px solid var(--color-border); margin-bottom: 0.75rem;`} />
+              <strong>{key}</strong>
+              <p class="muted" style="margin: 0;"><code>{hex}</code></p>
+            </div>
+          ))
+        }
+      </div>
+
+      <h2>Buttons and Badges</h2>
+      <div class="btn-group" style="margin-bottom: 2.5rem;">
+        <a href="#booking-form" class="btn btn--cta">Book online (CTA)</a>
+        <a href={SITE_CONFIG.PHONE_HREF} class="btn btn--primary">Call {SITE_CONFIG.PHONE}</a>
+        <a href="/pricing/" class="btn btn--outline">View pricing</a>
+        <span class="badge">Sample badge</span>
+      </div>
+
+      <h2>Pricing Block</h2>
+      <div style="margin-bottom: 2.5rem;">
+        <PricingBlock showWrittenQuoteLine={true} linkToPricing={true} />
+      </div>
+
+      <h2>Link Cards (Published vs Plain Text)</h2>
+      <div style="margin-bottom: 2.5rem;">
+        <LinkCards
+          items={[
+            { title: 'Published Core Route', description: 'Renders as active link.', url: '/pricing/', badge: 'Active' },
+            { title: 'Unpublished Phase 2 Route', description: 'Renders as plain text card.', url: '/curtain-cleaning/vic/', badge: 'Plain text' },
+          ]}
+          columns={2}
+        />
+      </div>
+
+      <h2>FAQ Accordion</h2>
+      <div style="margin-bottom: 2.5rem;">
+        <FaqAccordion
+          faqs={[
+            { question: 'Sample closed question?', answer: 'Native details element answer visible in HTML.' },
+          ]}
+        />
+      </div>
+
+      <h2>Booking Form</h2>
+      <BookingForm />
+    </div>
+  </section>
+</BaseLayout>

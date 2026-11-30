@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import CurtainFoldDivider from '../../components/CurtainFoldDivider.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import BookingForm from '../../components/BookingForm.astro';
+import { SITE_CONFIG } from '../../config/site';
+import { getPageByUrl } from '../../lib/data';
+import { buildBreadcrumbSchema, buildFaqSchema, buildGraphSchema } from '../../lib/schema';
+
+const page = getPageByUrl('/faqs/')!;
+
+const bookingFaqs = [
+  {
+    question: 'How do I book onsite curtain cleaning?',
+    answer:
+      'Call us on ' +
+      SITE_CONFIG.PHONE +
+      ' or send an enquiry via the booking form with your suburb, postcode, number of curtains, curtain type, and preferred date.',
+  },
+  {
+    question: 'What details help when sending an enquiry?',
+    answer:
+      'Sharing your suburb, total curtain drops, approximate fabric style, lift or parking instructions, and an optional window photo helps our team plan your visit.',
+  },
+  {
+    question: 'Can residential and commercial properties book?',
+    answer:
+      'Yes, our technicians clean hanging curtains onsite for private homes, apartments, and commercial workplaces across our service areas.',
+  },
+  {
+    question: 'Do I need to be present during the visit?',
+    answer:
+      'Yes, someone needs to provide entry on arrival, inspect the rooms with the technician before cleaning starts, and view the finished curtains before departure unless other entry arrangements are agreed beforehand.',
+  },
+];
+
+const prepFaqs = [
+  {
+    question: 'Do curtains need to be taken down before the visit?',
+    answer:
+      'No, leave your curtains hanging on their tracks or rods. Our steam cleaning equipment is designed to work onsite while curtains stay suspended.',
+  },
+  {
+    question: 'What should I move away from the windows?',
+    answer:
+      'Move fragile ornaments, lamps, bedside tables, plants, and light furniture back from the curtain hem so our technician has clear access along the floor.',
+  },
+  {
+    question: 'Should pets be kept in another area?',
+    answer:
+      'Yes, please keep dogs, cats, and other pets settled in a separate room while steam equipment, hoses, and floor coverings are in use.',
+  },
+  {
+    question: 'Should I mention pre-existing marks or sun wear?',
+    answer:
+      'Yes, pointing out old water stains, tears, pet scratches, or sun-bleached seams on arrival helps our technician assess fabric suitability accurately.',
+  },
+];
+
+const curtainTypeFaqs = [
+  {
+    question: 'Can sheer and voile curtains be cleaned onsite?',
+    answer:
+      'Yes, sheer and voile panels are inspected along hems and seams first and cleaned gently while hanging when the fabric condition permits.',
+  },
+  {
+    question: 'Are lined and coated blockout curtains cleaned in place?',
+    answer:
+      'Yes, our technician inspects both the decorative face fabric and the backing lining or blockout coating before starting steam extraction.',
+  },
+  {
+    question: 'Can pleated and eyelet ring-top curtains be treated?',
+    answer:
+      'Yes, pinch-pleat, pencil-pleat, S-fold, and eyelet or ring-top curtains are cleaned around their headings and down vertical channels while hanging.',
+  },
+  {
+    question: 'What if my curtains have no fabric label or heavy velvet?',
+    answer:
+      'Heavier or unlabelled fabrics are assessed on the day. If a fabric appears unsafe for steam or moisture, the technician advises plainly before work begins.',
+  },
+];
+
+const accessFaqs = [
+  {
+    question: 'Can apartments with lift access be serviced?',
+    answer:
+      'Yes, please list your building intercom instructions, lift access rules, and loading bay or visitor parking options in the notes field when booking.',
+  },
+  {
+    question: 'What parking space is needed for the visit?',
+    answer:
+      'Parking near your front entry or building lift helps our technician bring portable steam equipment and hoses straight to your rooms.',
+  },
+  {
+    question: 'Can tall or multi-storey curtains be cleaned?',
+    answer:
+      'Please mention high ceiling drops or stair-only access in your enquiry notes and attach a photo if handy so our team can prepare suitable reach gear.',
+  },
+];
+
+const paymentFaqs = [
+  {
+    question: 'Where can I read the booking and cancellation terms?',
+    answer:
+      'You can read our full conditions on the Booking Payment and Cancellation Terms page and our Terms and Conditions page before confirming any visit.',
+  },
+  {
+    question: 'How do I reschedule or cancel a visit?',
+    answer:
+      'Any change or cancellation requests are governed by the Booking Payment and Cancellation Terms page. Please refer to that document once supplied or contact our team directly.',
+  },
+  {
+    question: 'How is payment handled for an onsite booking?',
+    answer:
+      '[CONFIRM] Accepted payment methods and payment timing must be confirmed with the business and matched strictly to the Booking Payment and Cancellation Terms page.',
+  },
+];
+
+const allFaqs = [
+  ...bookingFaqs,
+  ...prepFaqs,
+  ...curtainTypeFaqs,
+  ...accessFaqs,
+  ...paymentFaqs,
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'FAQs', url: '/faqs/' },
+];
+
+const schemaJson = buildGraphSchema([
+  buildBreadcrumbSchema(breadcrumbs),
+  buildFaqSchema(allFaqs),
+]);
+---
+
+<BaseLayout
+  title={page['SEO title']}
+  description={page['Meta description']}
+  canonicalPath={page.URL}
+  schemaJson={schemaJson}
+  status={page.Status}
+  publishGate={page['Publish gate']}
+>
+  <section class="section curtain-pleat-panel">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <span class="section__eyebrow">Frequently asked questions</span>
+      <h1>{page.H1}</h1>
+      <p class="lead">
+        Practical answers covering booking steps, preparing your rooms, curtain styles, property access, and cancellation terms.
+      </p>
+    </div>
+  </section>
+
+  <CurtainFoldDivider topColor="#F7F4EF" bottomColor="#EAF4F5" />
+
+  <section class="section section--alt">
+    <div class="container faq-sections">
+      <div>
+        <h2>Booking</h2>
+        <FaqAccordion faqs={bookingFaqs} />
+      </div>
+
+      <div>
+        <h2>Preparation</h2>
+        <FaqAccordion faqs={prepFaqs} />
+      </div>
+
+      <div>
+        <h2>Curtain Types</h2>
+        <FaqAccordion faqs={curtainTypeFaqs} />
+      </div>
+
+      <div>
+        <h2>Access</h2>
+        <FaqAccordion faqs={accessFaqs} />
+      </div>
+
+      <div>
+        <h2>Payment and Cancellation</h2>
+        <FaqAccordion faqs={paymentFaqs} />
+        <p style="margin-top: 1rem;">
+          Read full wording: <a href="/booking-payment-cancellation-terms/">Booking Payment and Cancellation Terms</a> and{' '}
+          <a href="/terms-and-conditions/">Terms and Conditions</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <BookingForm heading="Still have a question? Send an enquiry" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-sections {
+    display: grid;
+    gap: 2.5rem;
+  }
+</style>

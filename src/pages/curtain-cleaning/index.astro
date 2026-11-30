@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import CurtainFoldDivider from '../../components/CurtainFoldDivider.astro';
+import LinkCards from '../../components/LinkCards.astro';
+import SuburbSearch from '../../components/SuburbSearch.astro';
+import BookingForm from '../../components/BookingForm.astro';
+import { STATE_DIRECTORY } from '../../config/site';
+import { getPageByUrl, getStateAndRegionHubs, isRouteAvailable } from '../../lib/data';
+import { buildBreadcrumbSchema, buildGraphSchema } from '../../lib/schema';
+
+const page = getPageByUrl('/curtain-cleaning/')!;
+const hubs = getStateAndRegionHubs();
+
+const regionHubs = hubs.filter((h) => h['Page type'] === 'Region hub');
+
+function statePrefix(url: string): string {
+  const m = url.match(/^\/curtain-cleaning\/([a-z]+)\//);
+  return m ? m[1].toUpperCase() : '';
+}
+
+const regionsByState = STATE_DIRECTORY.map((st) => ({
+  ...st,
+  regions: regionHubs.filter((r) => statePrefix(r.URL) === st.code),
+}));
+
+const stateCards = STATE_DIRECTORY.map((st) => ({
+  title: st.name,
+  badge: `${st.code} — Phase 2`,
+  description: 'State hub scheduled for Phase 2. Use the suburb search below to book now.',
+  url: st.url,
+}));
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'All service areas', url: '/curtain-cleaning/' },
+];
+
+const schemaJson = buildGraphSchema([buildBreadcrumbSchema(breadcrumbs)]);
+---
+
+<BaseLayout
+  title={page['SEO title']}
+  description={page['Meta description']}
+  canonicalPath={page.URL}
+  schemaJson={schemaJson}
+  status={page.Status}
+  publishGate={page['Publish gate']}
+>
+  <section class="section curtain-pleat-panel">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <span class="section__eyebrow">Australia-wide service coverage</span>
+      <h1>{page.H1}</h1>
+      <p class="lead">
+        Find onsite curtain steam cleaning by state, region, or suburb across Victoria, New South Wales, Queensland, Western Australia, South Australia, and the Australian Capital Territory. Search any postcode below to check your area and send a direct booking enquiry while dedicated state and suburb location pages are prepared for Phase 2.
+      </p>
+    </div>
+  </section>
+
+  <CurtainFoldDivider topColor="#F7F4EF" bottomColor="#EAF4F5" />
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__eyebrow">States and territories</span>
+        <h2>Australian States Served</h2>
+        <p class="muted">
+          Per site build rules, state and region pages render as plain text until published in Phase 2.
+        </p>
+      </div>
+      <LinkCards items={stateCards} columns={3} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__eyebrow">Suburb lookup</span>
+        <h2>Search Suburbs and Postcodes</h2>
+      </div>
+      <SuburbSearch />
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__eyebrow">Planned region hubs</span>
+        <h2>Region List by State</h2>
+      </div>
+      <div class="grid grid--2">
+        {
+          regionsByState.map((group) => (
+            <div class="card">
+              <h3>{group.name}</h3>
+              {group.regions.length > 0 ? (
+                <ul class="region-list">
+                  {group.regions.map((region) => (
+                    <li>
+                      {isRouteAvailable(region.URL) ? (
+                        <a href={region.URL}>{region.Name}</a>
+                      ) : (
+                        <span>{region.Name}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="muted" style="margin-bottom: 0;">
+                  Canberra and Queanbeyan suburbs sit directly under the ACT directory in Phase 2.
+                </p>
+              )}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <BookingForm heading="Enquire for your suburb" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .region-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .region-list li {
+    padding: 0.25rem 0.65rem;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+  }
+</style>
