@@ -1631,3 +1631,113 @@ summary:focus-visible {
     text-align: center;
   }
 }
+/* Responsive WebP image framing */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hero-feature-card__photo {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  margin-bottom: 1.15rem;
+  background-color: var(--color-alt);
+}
+
+.hero-feature-card__photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.subhero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (max-width: 880px) {
+  .subhero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.subhero-media {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 0.75rem;
+  box-shadow: var(--shadow-md);
+}
+
+.subhero-media img {
+  width: 100%;
+  border-radius: var(--radius-md);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.subhero-media__caption {
+  padding: 0.65rem 0.35rem 0.15rem;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.media-card-thumb {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  margin-bottom: 1rem;
+  background-color: var(--color-alt);
+}
+
+.media-card-thumb img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.split-showcase {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 860px) {
+  .split-showcase {
+    grid-template-columns: 1fr;
+  }
+}
+
+.showcase-strip {
+  margin-top: 2rem;
+}
+
+.showcase-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.showcase-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.showcase-card__cap {
+  padding: 0.85rem 1.1rem;
+  font-size: var(--text-sm);
+  color: var(--color-primary);
+  font-weight: 600;
+  margin: 0;
+  border-top: 1px solid var(--color-border);
+}
