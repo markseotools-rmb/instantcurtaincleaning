@@ -35,11 +35,11 @@
   --color-muted: #5B6B7A;          /* Slate: captions, meta */
   --color-border: #D9E2E7;         /* Mist Grey: cards & forms */
 
-  /* Functional alert states */
-  --color-warning-bg: #FFF7E6;
+  /* Functional alert states strictly mapped to [COLOURS] hex tokens */
+  --color-warning-bg: #F7F4EF;
   --color-warning-border: #F28C28;
-  --color-error: #B42318;
-  --color-error-bg: #FEF3F2;
+  --color-error: #0F2A43;
+  --color-error-bg: #F7F4EF;
 
   /* Typography */
   --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
@@ -1308,10 +1308,10 @@ summary:focus-visible {
   margin-top: 1rem;
   padding: 0.85rem 1rem;
   background-color: var(--color-error-bg);
-  border: 1px solid var(--color-error);
+  border: 2px solid var(--color-cta-hover);
   border-radius: var(--radius-sm);
   color: var(--color-error);
-  font-weight: 600;
+  font-weight: 700;
   font-size: var(--text-sm);
 }
 
