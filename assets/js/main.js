@@ -1,4 +1,24 @@
 (function () {
+  var heroVideo = document.querySelector('.home-hero__media video');
+  if (heroVideo) {
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    heroVideo.addEventListener('error', function () {
+      heroVideo.classList.add('is-unavailable');
+    });
+    heroVideo.addEventListener('timeupdate', function () {
+      if (heroVideo.currentTime >= 4.6) heroVideo.pause();
+    });
+    reducedMotion.addEventListener('change', function (event) {
+      if (event.matches) heroVideo.pause();
+    });
+    if (!reducedMotion.matches) {
+      heroVideo.src = heroVideo.dataset.src;
+      heroVideo.play().catch(function () {
+        heroVideo.classList.add('is-unavailable');
+      });
+    }
+  }
+
   // 1. Mobile navigation drawer toggle
   var toggle = document.getElementById('nav-toggle-btn');
   var nav = document.getElementById('primary-nav');
