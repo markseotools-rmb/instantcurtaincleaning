@@ -386,6 +386,7 @@ def main() -> int:
             cleaned_text = visible
         cleaned_text = cleaned_text.replace(MANDATORY_PRICE_NOTE, " ").replace(FOOTER_DISCLAIMER, " ")
         cleaned_text = re.sub(r"\bskilled (?:technicians|operators)\b", " ", cleaned_text, flags=re.I)
+        cleaned_text = re.sub(r"\beco[- ]friendly products?\b", " ", cleaned_text, flags=re.I)
         if MANDATORY_PRICE_LINE in visible and MANDATORY_PRICE_NOTE in visible:
             for usp in re.findall(r'<p class="[^\"]*\bpricing-usp\b[^\"]*">\s*(Affordable (?:prices|pricing)\*)\s*</p>', raw, re.I):
                 cleaned_text = cleaned_text.replace(usp, " ", 1)
