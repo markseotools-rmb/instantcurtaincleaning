@@ -2310,9 +2310,9 @@ summary:focus-visible {
 }
 
 .site-footer__bottom .site-footer__disclaimer {
-  margin-top: 0.9rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid rgba(217, 226, 231, 0.14);
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(217, 226, 231, 0.14);
   font-size: 0.78rem;
   line-height: 1.55;
   color: var(--color-border);
