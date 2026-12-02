@@ -2527,3 +2527,64 @@ img {
   margin: 0;
   border-top: 1px solid var(--color-border);
 }
+
+/* Legal & contract formatting inside .prose-card strictly using [COLOURS] */
+.legal-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  margin: 0 0 0.75rem;
+}
+
+.legal-list {
+  margin: 1rem 0 1.5rem;
+  padding-left: 1.4rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.legal-list > li::marker {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.legal-bullets,
+.legal-alpha {
+  margin: 0.55rem 0 0.15rem;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.legal-alpha {
+  list-style-type: lower-alpha;
+}
+
+.legal-callout {
+  margin-top: 1.15rem;
+  padding: 1rem 1.15rem;
+  background-color: var(--color-alt);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-secondary);
+  border-radius: var(--radius-sm);
+}
+
+.legal-callout--important {
+  background-color: var(--color-bg);
+  border-left-color: var(--color-cta);
+}
+
+.legal-callout h3 {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0 0 0.4rem;
+}
+
+.legal-callout p:last-child {
+  margin-bottom: 0;
+}

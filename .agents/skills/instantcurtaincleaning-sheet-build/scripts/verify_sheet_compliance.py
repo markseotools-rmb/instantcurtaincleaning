@@ -372,8 +372,17 @@ def main() -> int:
         if FOOTER_DISCLAIMER not in visible:
             errors.append(f"{url}: missing required verbatim footer disclaimer")
 
-        # Avoid-list wording check outside mandatory ACL note & verbatim legal footer disclaimer
-        cleaned_text = visible.replace(MANDATORY_PRICE_NOTE, " ").replace(FOOTER_DISCLAIMER, " ")
+        # Avoid-list wording check outside mandatory ACL note, verbatim legal footer disclaimer,
+        # and the business-supplied Conditions of Contract card on /terms-and-conditions/
+        scan_raw = raw
+        if url == "/terms-and-conditions/":
+            scan_raw = re.sub(r'<div class="prose-card"[\s\S]*?</section>', "</section>", raw, count=1)
+            pi_scan = PageInspector()
+            pi_scan.feed(scan_raw)
+            cleaned_text = " ".join(" ".join(pi_scan.text_parts).split())
+        else:
+            cleaned_text = visible
+        cleaned_text = cleaned_text.replace(MANDATORY_PRICE_NOTE, " ").replace(FOOTER_DISCLAIMER, " ")
         # Exempt exact legal page titles in footer/menu (e.g. Terms & Conditions) while checking prose
         for pat in AVOID_PATTERNS:
             for m in re.finditer(pat, cleaned_text, re.I):
