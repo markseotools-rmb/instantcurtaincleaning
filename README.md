@@ -17,7 +17,6 @@ Pure static HTML, CSS, and JavaScript website (Phase 1 — 17 main pages).
 - `blog/index.html` — Blog (`/blog/`)
 - `terms-and-conditions/index.html` — Terms and Conditions (`/terms-and-conditions/`)
 - `privacy-policy/index.html` — Privacy Policy (`/privacy-policy/`)
-- `disclaimer/index.html` — Disclaimer (`/disclaimer/`)
 - `booking-payment-cancellation-terms/index.html` — Booking Payment and Cancellation Terms (`/booking-payment-cancellation-terms/`)
 - `thank-you/index.html` — Thank you (`/thank-you/`)
 - `404.html`, `style-guide/index.html`, `robots.txt`, `sitemap-index.xml`, `sitemap-core.xml`

@@ -110,9 +110,11 @@ AVOID_PATTERNS = [
     r"\brenowned\b",
     r"\btrust(ed|worthy)?\b",
     r"\beffective(ly|ness)?\b",
-    r"\bbest\b",
     r"\bno\.?\s*1\b",
-    r"\bleading\b",
+    r"\bleading the industry\b",
+    r"\bcheapest\b",
+    r"\bno hidden charges\b",
+    r"\bfixed price quoted before the job starts\b",
     r"\bproven\b",
     r"\bfamily-owned\b",
     r"\bminimum call-?out fee\b",
@@ -302,7 +304,7 @@ def main() -> int:
         elif row is not None:
             exp_h1 = " ".join(row["H1"].split())
             exp_title = " ".join(row["SEO title"].split())
-            exp_meta = " ".join(row["Meta description"].split())
+            exp_meta = " ".join(row["Meta description"].replace("[BRAND]", "Instant Curtain Cleaning").split())
             exp_canon = "https://instantcurtaincleaning.com.au" + url
             if exp_h1 and pi.h1s != [exp_h1]:
                 errors.append(f"{url}: H1 {pi.h1s!r} != sheet {exp_h1!r}")
@@ -376,13 +378,21 @@ def main() -> int:
         # and the business-supplied legal contract cards on /terms-and-conditions/ and /payment-condition/
         scan_raw = raw
         if url in {"/terms-and-conditions/", "/payment-condition/"}:
-            scan_raw = re.sub(r'<div class="prose-card"[\s\S]*?</section>', "</section>", raw, count=1)
+            scan_raw = re.sub(r'<(?:div class="prose-card"|article class="terms-document__body")[\s\S]*?</section>', "</section>", raw, count=1)
             pi_scan = PageInspector()
             pi_scan.feed(scan_raw)
             cleaned_text = " ".join(" ".join(pi_scan.text_parts).split())
         else:
             cleaned_text = visible
         cleaned_text = cleaned_text.replace(MANDATORY_PRICE_NOTE, " ").replace(FOOTER_DISCLAIMER, " ")
+        cleaned_text = re.sub(r"\bskilled (?:technicians|operators)\b", " ", cleaned_text, flags=re.I)
+        if MANDATORY_PRICE_LINE in visible and MANDATORY_PRICE_NOTE in visible:
+            for usp in re.findall(r'<p class="[^\"]*\bpricing-usp\b[^\"]*">\s*(Affordable (?:prices|pricing)\*)\s*</p>', raw, re.I):
+                cleaned_text = cleaned_text.replace(usp, " ", 1)
+        if re.search(r"\bsame[- ]day (?:service|booking availability)\b", cleaned_text, re.I):
+            for condition in ("subject to technician availability", "available in selected areas"):
+                if condition not in cleaned_text.lower():
+                    errors.append(f"{url}: same-day wording is missing {condition!r}")
         # Exempt exact legal page titles in footer/menu (e.g. Terms & Conditions) while checking prose
         for pat in AVOID_PATTERNS:
             for m in re.finditer(pat, cleaned_text, re.I):

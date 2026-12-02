@@ -1186,6 +1186,18 @@ summary:focus-visible {
   gap: 0.85rem;
 }
 
+.location-draft .location-steps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.location-prep {
+  margin-top: 1.25rem;
+}
+
+.location-draft article > .container {
+  max-width: 54rem;
+}
+
 .onsite-steps li {
   padding: 1.1rem;
   border: 1px solid var(--color-border);
@@ -1262,7 +1274,8 @@ summary:focus-visible {
 }
 
 @media (max-width: 1000px) {
-  .onsite-steps {
+  .onsite-steps,
+  .location-draft .location-steps {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -2529,6 +2542,40 @@ img {
 }
 
 /* Legal & contract formatting inside .prose-card strictly using [COLOURS] */
+.terms-document {
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+  background: var(--color-card);
+}
+
+.terms-document .container {
+  max-width: 54rem;
+}
+
+.terms-document h1 {
+  margin-block: 0.65rem 1.5rem;
+  font-size: clamp(2.2rem, 5vw, 3.75rem);
+  line-height: 1.08;
+}
+
+.terms-document__body {
+  padding-block-start: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.terms-document__body h2 {
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
+}
+
+.terms-document .legal-list > li {
+  padding-block: 0.8rem;
+}
+
+.terms-document .legal-list > li + li {
+  border-top: 1px solid var(--color-border);
+}
+
 .legal-kicker {
   font-family: var(--font-sans);
   font-size: 0.8125rem;

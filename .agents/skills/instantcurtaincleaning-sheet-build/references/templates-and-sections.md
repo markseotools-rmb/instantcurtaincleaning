@@ -20,6 +20,7 @@ Derived from Google Sheet tabs `Master Prompt`, `URL Structure`, `Build Steps`, 
 - Lowercase, hyphens, trailing slash (`/`). Apostrophes removed (`O'Connor` → `oconnor`).
 - Council names never appear in URLs.
 - Internal links follow hierarchy: `Home > All areas > State > Region > Suburb`, linking only to built/published URLs (unpublished targets render as plain text).
+- Assign menu placement when drafting each page. At release, update the shared menu across all pages for a new core page or state hub. Link a region from its state directory and a suburb from its region or state directory, so both can be reached from **Service areas**. Link each published article from **Company & policies → Blog** through the Blog index. Use an existing related menu group for other page types. Utility routes such as the 404 and booking confirmation have contextual entry points.
 
 ## Template Structure Rules
 
@@ -56,3 +57,4 @@ Derived from Google Sheet tabs `Master Prompt`, `URL Structure`, `Build Steps`, 
 10. `Data Check` resolved.
 11. Zero broken links; sitemap contains only `status = publish` URLs.
 12. JSON-LD validates (`LocalBusiness`, `Service`, `BreadcrumbList`, `FAQPage`) and matches visible FAQ text.
+13. Each newly published page is reachable from its designated menu group and directory on desktop and mobile. Check the exact URL, navigation label and destination after deployment.

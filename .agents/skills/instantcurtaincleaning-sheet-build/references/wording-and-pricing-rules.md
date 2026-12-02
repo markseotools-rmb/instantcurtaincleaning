@@ -1,6 +1,6 @@
 # Wording, Pricing, Form & Truth Rules
 
-Derived verbatim from Google Sheet tabs `Wording Rules`, `Master Prompt` (sections 6–9), and `QA Checklist`.
+Derived from owner-approved wording updates and Google Sheet tabs `Wording Rules`, `Master Prompt` (sections 6–9), and `QA Checklist`.
 
 ## Brand Tokens (`Settings`)
 
@@ -10,20 +10,48 @@ Derived verbatim from Google Sheet tabs `Wording Rules`, `Master Prompt` (sectio
 - `[EMAIL]`: `info@instantcurtaincleaning.com.au`
 - `[CRM]`: `servicesofmark@gmail.com, rmbmaps2020@gmail.com`
 
+## Approved Copy and Placement
+
+| Wording | Placement and evidence |
+| --- | --- |
+| Professional, dedicated professional, dedicated team | Use in relevant service and About copy. |
+| Our technicians, local technician, local team, local, localize | Use in service, preparation and service-area copy. Confirm coverage before naming a place or implying a local presence. |
+| Advanced techniques, advanced tools, advanced technology, advanced equipment | Use only for a real technique or tool. Name it when confirmed. |
+| Upfront pricing | Use on pricing and other pages with the exact pricing block and conditions. Exclude “no hidden charges” and “fixed price quoted before the job starts”. |
+| Same day service, same-day booking availability | Use only if the business offers it. Include “subject to technician availability” and “available in selected areas” on the same page. |
+| Onsite written quote before work starts* | Use exactly this wording for the standalone quote line. |
+| Starting price, starting price range | Use the single mandated pricing line and conditions. Leave out a numerical range. |
+| Reviews, testimonials, before and after images, real images and videos | Use genuine, unique CRM reviews with real names and genuine media. Keep draft markers until the business supplies the evidence. |
+| Terms and Conditions, Privacy Policy, Disclaimer, About us, author name and author page | Use the proper names in policy and trust copy. Add a real byline and author-page link when publishing an article. Keep the current footer disclaimer and the owner-requested standalone route removal. |
+| Eco friendly, eco friendly products, child-safe solutions | Cleaning services only. Keep the claim in draft with a confirmation marker until the business confirms the product or solution. Use “environmentally conscious approach” only when supported by an actual practice. |
+| Skilled technicians, skilled operators | Approved exact phrases only. |
+| Service commitment | Describe a concrete practice or commitment. |
+| Top, best, leading | Plain descriptive uses are allowed. Any comparative claim needs evidence. “No.1” and “leading the industry” remain excluded. |
+| Affordable prices, affordable pricing | Exact phrases only in a pricing USP strip marked with the class `pricing-usp`. Show the asterisk and mandatory conditions on the same page. Exclude “cheapest”. |
+
+### Copy rollout
+
+1. Home and service pages explain professional onsite cleaning, fabric inspection, the equipment already documented and the written quote where applicable.
+2. Service areas and Contact explain how to check availability and what details to share. Add same-day wording only after the service and coverage are confirmed.
+3. Pricing explains upfront pricing and uses the affordable-pricing USP beside the exact starting price and conditions.
+4. Visit guidance and FAQs answer preparation and access questions using technician language grounded in the documented process.
+5. About describes the team and its service commitment. Gallery, Reviews and Blog use real work, unique reviews and named authors as those are supplied.
+6. Utility and policy pages prioritise their purpose and retain supplied legal copy. Keep existing headings, page titles, price lines, internal links and draft index controls when editing body copy.
+
 ## Strict Avoid List (Zero Hits Outside Mandatory Pricing Note)
 
 Never use any of these in headings, body copy, SEO titles, meta descriptions, alt text, or JSON-LD:
 
 - `Experts / expertise / expert` → use `curtain cleaning team` or `our team`
 - `Compliance / compliant / comply / complies / complying` → remove
-- `Reliable / reliability / rely / relies` and `affordable` → remove; describe what happens instead
+- `Reliable / reliability / rely / relies` → describe what happens instead. Use affordable only in the approved pricing USP.
 - `Regulations / regulation / regulatory / regulated` → remove
 - `Trained / train / training / trains`, `'experts trained'` → use `technician`
-- `Skilled / skill / skills / skilfully` → use `familiar with` only where true
+- `Skilled / skill / skills / skilfully` → use only the approved exact skilled phrases above.
 - `Experience / experienced / experiences`, `'years of experience'`, `'for over 15 years'` → use `operating since [year]` only if verifiable
 - `Guarantee / guaranteed / guarantees / guaranteeing`, `'100%'`, `redo` → never use
 - `Warranty / warranties / warranted` → never use
-- `Eco-friendly / eco-friendliness` → remove
+- `Eco-friendly / eco-friendliness` → use the confirmed wording above for cleaning only.
 - `Licensed / license / licence / licensing`, `'licensed and certified technicians'` → remove
 - `Certified / certify / certification / certifies`, named certification bodies (`IICRC`, etc.) → use `technician` or `service provider`
 - `Protocols / safety protocols / standards / standardised`, `'Australian standards'`, `'EPA standards'` → remove
@@ -48,7 +76,7 @@ Never use any of these in headings, body copy, SEO titles, meta descriptions, al
 - `Trusted / trust / trustworthy`, `'quality and trust'` → remove (`chosen by customers` only with real CRM reviews)
 - `Effective / effectively / effectiveness` → remove
 - `Care` (as a marketing claim) → remove
-- `Best / top / No.1 / leading / 'leading the industry'` → remove
+- `No.1` and `leading the industry` → remove.
 - `Proven results`, `'Australian owned'`, `'family-owned business'`, `'founding year'` → remove
 - `Minimum call-out fee` → never mention
 - `'Satisfied-customer'` or `'redo if not satisfied'` → never use

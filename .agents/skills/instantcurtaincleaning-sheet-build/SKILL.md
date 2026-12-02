@@ -28,7 +28,7 @@ Source Google Sheet ID: `1DydeGmf0Ei_SxdPyrnncGOtO7KHKfH90NEazrmNL_50`
    - `#F28C28` (**Warm Amber**, hover `#E07B14`) CTA buttons **always use `#0F2A43` Deep Navy text** (`navy text ke saath`).
 
 3. **Wording, Pricing, Form & Truth Rules** — read [wording-and-pricing-rules.md](./references/wording-and-pricing-rules.md):
-   - Strictly Australian English; **zero avoid-list terms** anywhere in copy, titles, metas, alt text, or JSON-LD outside the mandatory ACL pricing note.
+   - Strictly Australian English; apply the approved phrases and evidence requirements in the wording reference, then scan for prohibited terms.
    - Any price/quote statement uses an asterisk `*` and includes the exact word-for-word `$69*` line and ACL Conditions note on the same page. No prices in titles, metas, or blog posts; no price ranges or minimum call-out fee wording.
    - Every booking/enquiry form requires the checked Terms checkbox directly under the submit area (`I accept the Terms and Conditions and the Booking Payment Cancellation Terms.`) linking to `/terms-and-conditions/` and `/payment-condition/`.
    - Unknown facts stay marked `[CONFIRM ...]` / `[SUPPLY ...]` / `[PLACEHOLDER ...]` and block switching `Status` from `draft` (`noindex, nofollow`) to `publish`.
@@ -46,6 +46,7 @@ Source Google Sheet ID: `1DydeGmf0Ei_SxdPyrnncGOtO7KHKfH90NEazrmNL_50`
    ```
 2. Build each new static HTML file strictly from the matching row in `data/all_pages.csv` / [sheet-pages-manifest.csv](./references/sheet-pages-manifest.csv), reusing `/assets/css/styles.css` and `/assets/js/main.js`.
 3. Keep `noindex, nofollow` and `sitemap-core.xml` empty until the user approves removing draft gates; never publish a page with `[CONFIRM]`, `[SUPPLY]`, or `[PLACEHOLDER]` remaining.
+4. Assign every new customer-facing page a navigation path during the build. Add or activate its link in the same release that publishes it. Use the shared mega menu for core pages and state hubs, state and region directories for regional and suburb pages, and the Blog index for articles. Keep drafted targets as plain text. Check that the live destination is reachable from the appropriate desktop and mobile menu group after release.
 
 ## Verification Checklist (Mandatory After Every Edit)
 
