@@ -2551,6 +2551,10 @@ img {
   font-weight: 700;
 }
 
+.legal-list > li p {
+  margin: 0.45rem 0 0;
+}
+
 .legal-bullets,
 .legal-alpha {
   margin: 0.55rem 0 0.15rem;

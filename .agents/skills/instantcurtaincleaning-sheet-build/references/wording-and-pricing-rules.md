@@ -72,7 +72,7 @@ Rules:
 - Required fields: Name, Phone, Email, Suburb (with autocomplete from `data/suburbs-search.json`), Postcode, Number of curtains, Curtain type (`Sheer and voile`, `Lined`, `Blockout`, `Drapes and pleated`, `Eyelet and ring-top`, `Not sure`), Preferred date, Notes, Optional photo upload.
 - Required Terms checkbox **directly below the submit area**:
   - Label: `I accept the Terms and Conditions and the Booking Payment Cancellation Terms.`
-  - Must link to `/terms-and-conditions/` and `/booking-payment-cancellation-terms/`.
+  - Must link to `/terms-and-conditions/` and `/payment-condition/`.
   - Form cannot submit without the checkbox ticked; redirect to `/thank-you/`.
 
 ## Truth Rules (Draft vs Publish Gate)
@@ -87,6 +87,6 @@ Every page includes this exact legal disclaimer at the bottom of `<footer class=
 
 > **Disclaimer:** All information provided by us and our associated trading names through website content, marketing materials, emails, or verbal communication is for general reference only. Services are arranged and coordinated by us, and delivery may vary based on availability and scope. No guarantees, warranties, or representations apply unless expressly stated and agreed with the customer invoice and confirmed in writing on site with contractor before starting the job.
 
-## Supplied Legal Contract Wording (`/terms-and-conditions/`)
+## Supplied Legal Contract Wording (`/terms-and-conditions/` & `/payment-condition/`)
 
-The Conditions of Contract block (clauses `1`–`12`, **Operator Recommendations**, **IMPORTANT**, and **A SPECIAL INSTRUCTION ABOUT YOUR MATERIAL**) inside `.prose-card` on `/terms-and-conditions/` is business-supplied legal text replacing `[SUPPLY]` and is exempted from marketing avoid-list checks.
+The Conditions of Contract block (clauses `1`–`12`, **Operator Recommendations**, **IMPORTANT**, and **A SPECIAL INSTRUCTION ABOUT YOUR MATERIAL**) inside `.prose-card` on `/terms-and-conditions/` and the 10-clause **Terms & Conditions – Booking, Payment, Cancellation & Call-Out Charges** document inside `.prose-card` on `/payment-condition/` are business-supplied legal texts replacing `[SUPPLY]` and are exempted from marketing avoid-list checks.

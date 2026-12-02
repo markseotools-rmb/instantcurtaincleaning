@@ -30,7 +30,7 @@ Source Google Sheet ID: `1DydeGmf0Ei_SxdPyrnncGOtO7KHKfH90NEazrmNL_50`
 3. **Wording, Pricing, Form & Truth Rules** — read [wording-and-pricing-rules.md](./references/wording-and-pricing-rules.md):
    - Strictly Australian English; **zero avoid-list terms** anywhere in copy, titles, metas, alt text, or JSON-LD outside the mandatory ACL pricing note.
    - Any price/quote statement uses an asterisk `*` and includes the exact word-for-word `$69*` line and ACL Conditions note on the same page. No prices in titles, metas, or blog posts; no price ranges or minimum call-out fee wording.
-   - Every booking/enquiry form requires the checked Terms checkbox directly under the submit area (`I accept the Terms and Conditions and the Booking Payment Cancellation Terms.`) linking to `/terms-and-conditions/` and `/booking-payment-cancellation-terms/`.
+   - Every booking/enquiry form requires the checked Terms checkbox directly under the submit area (`I accept the Terms and Conditions and the Booking Payment Cancellation Terms.`) linking to `/terms-and-conditions/` and `/payment-condition/`.
    - Unknown facts stay marked `[CONFIRM ...]` / `[SUPPLY ...]` / `[PLACEHOLDER ...]` and block switching `Status` from `draft` (`noindex, nofollow`) to `publish`.
 
 4. **Templates, Sections & Schedule** — read [templates-and-sections.md](./references/templates-and-sections.md) and [rollout-schedule.md](./references/rollout-schedule.md):

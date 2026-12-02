@@ -373,9 +373,9 @@ def main() -> int:
             errors.append(f"{url}: missing required verbatim footer disclaimer")
 
         # Avoid-list wording check outside mandatory ACL note, verbatim legal footer disclaimer,
-        # and the business-supplied Conditions of Contract card on /terms-and-conditions/
+        # and the business-supplied legal contract cards on /terms-and-conditions/ and /payment-condition/
         scan_raw = raw
-        if url == "/terms-and-conditions/":
+        if url in {"/terms-and-conditions/", "/payment-condition/"}:
             scan_raw = re.sub(r'<div class="prose-card"[\s\S]*?</section>', "</section>", raw, count=1)
             pi_scan = PageInspector()
             pi_scan.feed(scan_raw)
