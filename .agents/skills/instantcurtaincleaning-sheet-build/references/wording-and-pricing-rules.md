@@ -80,3 +80,9 @@ Rules:
 - Never invent local landmarks, reviews, ratings, job counts, years in business, or staff names.
 - Place unknown business details (`ABN`, legal entity name, confirmed drying windows, etc.) inside `[CONFIRM ...]` or `[SUPPLY ...]` / `[PLACEHOLDER ...]` tags while in `draft` (`noindex, nofollow`) mode.
 - Every `[CONFIRM]`, `[SUPPLY]`, and `[PLACEHOLDER]` **blocks publishing** (`Status` must stay `draft` until resolved).
+
+## Mandatory Footer Disclaimer (Verbatim Legal Notice)
+
+Every page includes this exact legal disclaimer at the bottom of `<footer class="site-footer">` (exempted verbatim from the body-copy avoid-list scan alongside the ACL note):
+
+> **Disclaimer:** All information provided by us and our associated trading names through website content, marketing materials, emails, or verbal communication is for general reference only. Services are arranged and coordinated by us, and delivery may vary based on availability and scope. No guarantees, warranties, or representations apply unless expressly stated and agreed with the customer invoice and confirmed in writing on site with contractor before starting the job.

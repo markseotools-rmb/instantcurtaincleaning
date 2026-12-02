@@ -23,10 +23,38 @@
   var toggle = document.getElementById('nav-toggle-btn');
   var nav = document.getElementById('primary-nav');
   if (toggle && nav) {
+    var menus = nav.querySelectorAll('.mega-menu > button');
+    function closeMenus(except) {
+      menus.forEach(function (menu) {
+        if (menu !== except) menu.setAttribute('aria-expanded', 'false');
+      });
+    }
     toggle.addEventListener('click', function () {
       var expanded = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!expanded));
       nav.classList.toggle('is-open', !expanded);
+      if (expanded) closeMenus();
+    });
+    menus.forEach(function (menu) {
+      menu.addEventListener('click', function () {
+        var opening = menu.getAttribute('aria-expanded') === 'false';
+        closeMenus(menu);
+        menu.setAttribute('aria-expanded', String(opening));
+      });
+    });
+    document.addEventListener('click', function (event) {
+      if (!nav.contains(event.target)) closeMenus();
+    });
+    nav.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      var openMenu = nav.querySelector('.mega-menu > button[aria-expanded="true"]');
+      if (openMenu) {
+        openMenu.setAttribute('aria-expanded', 'false');
+        openMenu.focus();
+      } else if (nav.classList.contains('is-open')) {
+        toggle.click();
+        toggle.focus();
+      }
     });
   }
 
@@ -180,7 +208,9 @@
 
   document.querySelectorAll('.js-booking-form').forEach(function (form) {
     var card = form.closest('.booking-card');
-    var endpoint = card ? card.getAttribute('data-endpoint') || '' : '';
+    var endpoint = (card && card.getAttribute('data-endpoint')) || '/api/enquiry';
+    var submitButton = form.querySelector('button[type="submit"]');
+    var submitting = false;
     var pageUrlInput = form.querySelector('.js-page-url');
     if (pageUrlInput) pageUrlInput.value = window.location.href;
 
@@ -279,6 +309,7 @@
 
     form.addEventListener('submit', async function (ev) {
       ev.preventDefault();
+      if (submitting) return;
       if (errorBox) {
         errorBox.hidden = true;
         errorBox.textContent = '';
@@ -304,26 +335,28 @@
         return;
       }
 
+      submitting = true;
+      if (submitButton) submitButton.disabled = true;
+      try {
+        var result = await fetch(endpoint, { method: 'POST', body: new FormData(form) });
+        if (result.status !== 204) throw new Error('Submission request failed');
+      } catch (err) {
+        if (errorBox) {
+          errorBox.textContent = result && result.status === 400
+            ? 'Check your contact and booking details, then try again.'
+            : 'Your enquiry could not be sent online right now. Please call us directly on 485934146.';
+          errorBox.hidden = false;
+        }
+        submitting = false;
+        if (submitButton) submitButton.disabled = false;
+        return;
+      }
+
       pushAnalytics('form_submit', {
         state: stateInput ? stateInput.value : '',
         region: regionInput ? regionInput.value : '',
         suburb: suburbInput ? suburbInput.value : '',
       });
-
-      if (endpoint) {
-        try {
-          var fd = new FormData(form);
-          var res = await fetch(endpoint, { method: 'POST', body: fd });
-          if (!res.ok) throw new Error('Submission request failed');
-        } catch (err) {
-          if (errorBox) {
-            errorBox.textContent =
-              'Your enquiry could not be sent online right now. Please call us directly on 485934146.';
-            errorBox.hidden = false;
-          }
-          return;
-        }
-      }
 
       window.location.assign('/thank-you/');
     });

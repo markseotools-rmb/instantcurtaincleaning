@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en-AU"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Design Tokens and Style Preview | Instant Curtain Cleaning</title><meta name="description" content="Internal design token and component state preview."><link rel="canonical" href="https://instantcurtaincleaning.com.au/style-guide/"><meta name="robots" content="noindex, nofollow"><meta property="og:type" content="website"><meta property="og:locale" content="en_AU"><meta property="og:site_name" content="Instant Curtain Cleaning"><meta property="og:title" content="Design Tokens and Style Preview | Instant Curtain Cleaning"><meta property="og:description" content="Internal design token and component state preview."><meta property="og:url" content="https://instantcurtaincleaning.com.au/style-guide/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/assets/css/styles.css">
+<!DOCTYPE html><html lang="en-AU"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Design Tokens and Style Preview | Instant Curtain Cleaning</title><meta name="description" content="Internal design token and component state preview."><link rel="canonical" href="https://instantcurtaincleaning.com.au/style-guide/"><meta name="robots" content="noindex, nofollow"><meta property="og:type" content="website"><meta property="og:locale" content="en_AU"><meta property="og:site_name" content="Instant Curtain Cleaning"><meta property="og:title" content="Design Tokens and Style Preview | Instant Curtain Cleaning"><meta property="og:description" content="Internal design token and component state preview."><meta property="og:url" content="https://instantcurtaincleaning.com.au/style-guide/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/assets/css/styles.css?v=site-layout-1">
 </head> <body> <a class="sr-only" href="#main-content">Skip to main content</a>
 <div class="topbar">
 <div class="container topbar__inner">
@@ -35,13 +35,80 @@
 </button>
 <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
 <ul class="nav-list">
-<li><a href="/services/onsite-curtain-cleaning/" class="nav-link">Services</a></li>
-<li><a href="/curtain-cleaning/" class="nav-link">Service areas</a></li>
-<li><a href="/pricing/" class="nav-link">Pricing</a></li>
-<li><a href="/how-it-works/" class="nav-link">How it works</a></li>
-<li><a href="/gallery/" class="nav-link">Gallery</a></li>
-<li><a href="/blog/" class="nav-link">Blog</a></li>
-<li><a href="/contact/" class="nav-link">Contact</a></li>
+  <li><a href="/" class="nav-link">Home</a></li>
+  <li>
+    <div class="mega-menu">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="mega-panel-1">Services</button>
+      <div class="mega-menu__panel" id="mega-panel-1">
+        <div>
+          <p class="mega-menu__label">Curtain cleaning</p>
+          <ul class="mega-menu__links">
+            <li><a href="/services/onsite-curtain-cleaning/">Onsite curtain cleaning</a></li>
+            <li><a href="/services/curtain-types/">Curtain types</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="mega-menu__label">Plan your visit</p>
+          <ul class="mega-menu__links">
+            <li><a href="/how-it-works/">How it works</a></li>
+            <li><a href="/faqs/">Frequently asked questions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li>
+    <div class="mega-menu">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="mega-panel-2">Service areas</button>
+      <div class="mega-menu__panel" id="mega-panel-2">
+        <div>
+          <p class="mega-menu__label">Find your area</p>
+          <ul class="mega-menu__links">
+            <li><a href="/curtain-cleaning/">All service areas</a></li>
+            <li><a href="/curtain-cleaning/#suburb-search">Search by suburb or postcode</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="mega-menu__label">States and territories</p>
+          <ul class="mega-menu__links">
+            <li><span>Victoria</span></li>
+            <li><span>New South Wales</span></li>
+            <li><span>Queensland</span></li>
+            <li><span>Western Australia</span></li>
+            <li><span>South Australia</span></li>
+            <li><span>Australian Capital Territory</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li>
+    <div class="mega-menu">
+      <button type="button" class="nav-link" aria-expanded="false" aria-controls="mega-panel-3">Company &amp; policies</button>
+      <div class="mega-menu__panel" id="mega-panel-3">
+        <div>
+          <p class="mega-menu__label">About Instant Curtain Cleaning</p>
+          <ul class="mega-menu__links">
+            <li><a href="/about-us/">About us</a></li>
+            <li><a href="/gallery/">Gallery</a></li>
+            <li><a href="/reviews/">Reviews</a></li>
+            <li><a href="/blog/">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="mega-menu__label">Policies</p>
+          <ul class="mega-menu__links">
+            <li><a href="/terms-and-conditions/">Terms and Conditions</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/disclaimer/">Disclaimer</a></li>
+            <li><a href="/booking-payment-cancellation-terms/">Booking Payment and Cancellation Terms</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li><a href="/contact/" class="nav-link">Contact</a></li>
 </ul>
 <div class="nav-actions">
 <a href="tel:485934146" class="phone-chip js-call-link" aria-label="Call Instant Curtain Cleaning on 485934146">
@@ -64,7 +131,7 @@
 <a href="tel:485934146" class="btn btn--cta mobile-sticky-bar__btn js-call-link">Call 485934146</a>
 <a href="/contact/#booking-form" class="btn btn--cta mobile-sticky-bar__btn">Book online &rarr;</a>
 </div>
-<main id="main-content">
+<main id="main-content" class="inner-page guide-page">
 <section class="section"> <div class="container"> <span class="section__eyebrow">Build Step 3</span> <h1>Design Tokens and Component States</h1> <p class="lead">Preview page showing colour tokens, typography, buttons, cards, pricing block, accordion, and form validation state.</p> <h2>Colour Tokens (from Google Sheet Settings)</h2>
 <div class="grid grid--4" style="margin-bottom: 2.5rem;">
 <div class="card"><div style="height:48px;border-radius:6px;background:#0F2A43;border:1px solid #D9E2E7;margin-bottom:0.75rem;"></div><strong>Primary — Deep Navy</strong><p class="muted" style="margin:0;"><code>#0F2A43</code></p></div>
@@ -80,8 +147,8 @@
 <span class="pricing-block__pill">Starting price</span> <div class="pricing-block__top"> <p class="pricing-block__headline">Curtain steam cleaning from $69 each*</p> <p class="pricing-block__quote">Onsite written quote before work starts*</p> <p class="pricing-block__link"> <a href="/pricing/">View pricing details</a> </p> </div> <p class="pricing-block__note">* Conditions apply. All prices, quotations, estimates, promotions, discounts, packages, and special offers are subject to Terms and Conditions and Australian Consumer Law (ACL) requirements. Prices and offers may be amended, varied, withdrawn, or cancelled prior to booking confirmation. By confirming a booking, the Customer acknowledges and accepts all applicable terms and conditions.</p> </div>
 </div> <h2>Link Cards (Published vs Plain Text)</h2> <div style="margin-bottom: 2.5rem;"> <div class="grid grid--2"> <a href="/pricing/" class="card card--interactive link-card"> <div class="link-card__head"> <h3 class="link-card__title">Published Core Route</h3> <span class="badge">Active</span> </div> <p class="link-card__desc">Renders as active link.</p> </a><div class="card link-card link-card--plain"> <div class="link-card__head"> <h3 class="link-card__title">Unpublished Phase 2 Route</h3> <span class="badge">Plain text</span> </div> <p class="link-card__desc">Renders as plain text card.</p> </div> </div>
 </div> <h2>FAQ Accordion</h2> <div style="margin-bottom: 2.5rem;"> <div class="faq-list"> <details class="faq-item"> <summary class="faq-item__q">Sample closed question?</summary> <div class="faq-item__a"> <p>Native details element answer visible in HTML.</p> </div> </details> </div>
-</div> <h2>Booking Form</h2> <div class="booking-card" id="booking-form" data-state data-region data-endpoint> <div class="booking-card__head"> <h2>Send your curtain cleaning enquiry</h2> <p>Enter your details below or call us directly to arrange an onsite curtain steam cleaning visit.</p> <div class="btn-group"> <a href="tel:485934146" class="btn btn--primary js-call-link">
-Call 485934146 </a> </div> </div> <form class="booking-form js-booking-form" novalidate data-form-uid="booking-form-b30an"> <!-- Honeypot field for spam protection --> <div class="hp-field" aria-hidden="true"> <label for="booking-form-b30an-website">Leave this blank</label> <input type="text" id="booking-form-b30an-website" name="website_url" tabindex="-1" autocomplete="off"> </div> <input type="hidden" name="page_url" class="js-page-url" value=""> <input type="hidden" name="selected_state" class="js-state-input" value> <input type="hidden" name="selected_region" class="js-region-input" value> <div class="form-grid"> <div class="form-field"> <label for="booking-form-b30an-name">Name <span aria-hidden="true">*</span></label> <input id="booking-form-b30an-name" name="name" type="text" required autocomplete="name"> </div> <div class="form-field"> <label for="booking-form-b30an-phone">Phone <span aria-hidden="true">*</span></label> <input id="booking-form-b30an-phone" name="phone" type="tel" required autocomplete="tel"> </div> <div class="form-field"> <label for="booking-form-b30an-email">Email <span aria-hidden="true">*</span></label> <input id="booking-form-b30an-email" name="email" type="email" required autocomplete="email"> </div> <div class="form-field form-field--autocomplete"> <label for="booking-form-b30an-suburb">Suburb <span aria-hidden="true">*</span></label> <input id="booking-form-b30an-suburb" name="suburb" type="text" required value autocomplete="off" class="js-suburb-autocomplete" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="booking-form-b30an-suburb-list" placeholder="Start typing suburb or postcode"> <ul id="booking-form-b30an-suburb-list" class="autocomplete-list js-suburb-suggestions" role="listbox" hidden></ul> </div> <div class="form-field"> <label for="booking-form-b30an-postcode">Postcode <span aria-hidden="true">*</span></label> <input id="booking-form-b30an-postcode" name="postcode" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required value class="js-postcode-input" autocomplete="postal-code"> </div> <div class="form-field"> <label for="booking-form-b30an-count">Number of curtains <span aria-hidden="true">*</span></label> <input id="booking-form-b30an-count" name="number_of_curtains" type="number" min="1" max="200" required placeholder="e.g. 4"> </div> <div class="form-field"> <label for="booking-form-b30an-type">Curtain type <span aria-hidden="true">*</span></label> <select id="booking-form-b30an-type" name="curtain_type" required> <option value="">Select curtain type</option> <option value="Sheer and voile">Sheer and voile</option> <option value="Lined">Lined</option> <option value="Blockout">Blockout</option> <option value="Drapes and pleated">Drapes and pleated</option> <option value="Eyelet and ring-top">Eyelet and ring-top</option> <option value="Not sure">Not sure</option> </select> </div> <div class="form-field"> <label for="booking-form-b30an-date">Preferred date</label> <input id="booking-form-b30an-date" name="preferred_date" type="date"> </div> <div class="form-field form-field--full"> <label for="booking-form-b30an-notes">Notes (access, parking, rooms, or marks)</label> <textarea id="booking-form-b30an-notes" name="notes" rows="3"></textarea> </div> <div class="form-field form-field--full"> <label for="booking-form-b30an-photo">Optional photo (max 10 MB)</label> <input id="booking-form-b30an-photo" name="photo" type="file" accept="image/*"> </div> </div> <div class="form-submit-area js-form-submit-area"> <button type="submit" class="btn btn--cta btn--submit">
+</div> <h2>Booking Form</h2> <div class="booking-card" id="booking-form" data-state data-region data-endpoint> <div class="booking-card__head"> <h2>Send your curtain cleaning enquiry</h2> <p>Enter your details below or call us directly to arrange an onsite curtain steam cleaning visit.</p> <div class="btn-group"> <a href="tel:485934146" class="btn btn--cta js-call-link">
+Call 485934146 </a> </div> </div> <form class="booking-form js-booking-form" action="/api/enquiry" method="post" enctype="multipart/form-data" novalidate data-form-uid="booking-form-b30an"> <!-- Honeypot field for spam protection --> <div class="hp-field" aria-hidden="true"> <label for="booking-form-b30an-website">Leave this blank</label> <input type="text" id="booking-form-b30an-website" name="website_url" tabindex="-1" autocomplete="off"> </div> <input type="hidden" name="page_url" class="js-page-url" value=""> <input type="hidden" name="selected_state" class="js-state-input" value> <input type="hidden" name="selected_region" class="js-region-input" value> <div class="form-grid"> <div class="form-field"> <label for="booking-form-b30an-name">Name <span aria-hidden="true">*</span></label> <input id="booking-form-b30an-name" name="name" type="text" required autocomplete="name"> </div> <div class="form-field"> <label for="booking-form-b30an-phone">Phone <span aria-hidden="true">*</span></label> <input id="booking-form-b30an-phone" name="phone" type="tel" required autocomplete="tel"> </div> <div class="form-field"> <label for="booking-form-b30an-email">Email <span aria-hidden="true">*</span></label> <input id="booking-form-b30an-email" name="email" type="email" required autocomplete="email"> </div> <div class="form-field form-field--autocomplete"> <label for="booking-form-b30an-suburb">Suburb <span aria-hidden="true">*</span></label> <input id="booking-form-b30an-suburb" name="suburb" type="text" required value autocomplete="off" class="js-suburb-autocomplete" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="booking-form-b30an-suburb-list" placeholder="Start typing suburb or postcode"> <ul id="booking-form-b30an-suburb-list" class="autocomplete-list js-suburb-suggestions" role="listbox" hidden></ul> </div> <div class="form-field"> <label for="booking-form-b30an-postcode">Postcode <span aria-hidden="true">*</span></label> <input id="booking-form-b30an-postcode" name="postcode" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required value class="js-postcode-input" autocomplete="postal-code"> </div> <div class="form-field"> <label for="booking-form-b30an-count">Number of curtains <span aria-hidden="true">*</span></label> <input id="booking-form-b30an-count" name="number_of_curtains" type="number" min="1" max="200" required placeholder="e.g. 4"> </div> <div class="form-field"> <label for="booking-form-b30an-type">Curtain type <span aria-hidden="true">*</span></label> <select id="booking-form-b30an-type" name="curtain_type" required> <option value="">Select curtain type</option> <option value="Sheer and voile">Sheer and voile</option> <option value="Lined">Lined</option> <option value="Blockout">Blockout</option> <option value="Drapes and pleated">Drapes and pleated</option> <option value="Eyelet and ring-top">Eyelet and ring-top</option> <option value="Not sure">Not sure</option> </select> </div> <div class="form-field"> <label for="booking-form-b30an-date">Preferred date</label> <input id="booking-form-b30an-date" name="preferred_date" type="date"> </div> <div class="form-field form-field--full"> <label for="booking-form-b30an-notes">Notes (access, parking, rooms, or marks)</label> <textarea id="booking-form-b30an-notes" name="notes" rows="3"></textarea> </div> </div> <div class="form-submit-area js-form-submit-area"> <button type="submit" class="btn btn--cta btn--submit">
 Book online — send enquiry
 </button> </div> <!-- Required Terms checkbox placed directly below the submit area --> <div class="form-terms"> <label class="form-terms__label" for="booking-form-b30an-terms"> <input type="checkbox" id="booking-form-b30an-terms" name="accept_terms" required class="js-terms-checkbox"> <span>
 I accept the <a href="/terms-and-conditions/">Terms and Conditions</a> and the  <a href="/booking-payment-cancellation-terms/">Booking Payment Cancellation Terms</a>.
@@ -103,10 +170,26 @@ I accept the <a href="/terms-and-conditions/">Terms and Conditions</a> and the  
 <p class="site-footer__summary">
 Onsite curtain steam cleaning for homes and businesses across Australia. Cleaned in place on your existing tracks and rods.
 </p>
-<p class="site-footer__phone">
-Phone: <a href="tel:485934146" class="js-call-link">485934146</a><br>
-Email: <a href="mailto:info@instantcurtaincleaning.com.au">info@instantcurtaincleaning.com.au</a>
-</p>
+<div class="site-footer__contacts">
+<div class="site-footer__contact-row">
+<span class="site-footer__contact-icon" aria-hidden="true">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+</span>
+<span class="site-footer__contact-body">
+<span class="site-footer__contact-label">Phone</span>
+<a href="tel:485934146" class="site-footer__contact-link js-call-link">485934146</a>
+</span>
+</div>
+<div class="site-footer__contact-row">
+<span class="site-footer__contact-icon" aria-hidden="true">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+</span>
+<span class="site-footer__contact-body">
+<span class="site-footer__contact-label">Email</span>
+<a href="mailto:info@instantcurtaincleaning.com.au" class="site-footer__contact-link">info@instantcurtaincleaning.com.au</a>
+</span>
+</div>
+</div>
 </div>
 <div class="site-footer__col">
 <h3>Services</h3>
@@ -146,9 +229,12 @@ Email: <a href="mailto:info@instantcurtaincleaning.com.au">info@instantcurtaincl
 </div>
 </div>
 <div class="site-footer__bottom">
-<div class="container site-footer__bottom-inner">
+<div class="container">
+<div class="site-footer__bottom-inner">
 <p>&copy; 2026 Instant Curtain Cleaning. All rights reserved.</p>
 <p class="site-footer__domain">instantcurtaincleaning.com.au</p>
+</div>
+<p class="site-footer__disclaimer"><strong>Disclaimer:</strong> All information provided by us and our associated trading names through website content, marketing materials, emails, or verbal communication is for general reference only. Services are arranged and coordinated by us, and delivery may vary based on availability and scope. No guarantees, warranties, or representations apply unless expressly stated and agreed with the customer invoice and confirmed in writing on site with contractor before starting the job.</p>
 </div>
 </div>
 </footer>
@@ -163,5 +249,5 @@ Email: <a href="mailto:info@instantcurtaincleaning.com.au">info@instantcurtaincl
 <span class="floating-call__num">485934146</span>
 </span>
 </a>
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v=contact-form" defer></script>
 </body> </html>

@@ -45,6 +45,14 @@ MANDATORY_PRICE_NOTE = (
     "withdrawn, or cancelled prior to booking confirmation. By confirming a booking, "
     "the Customer acknowledges and accepts all applicable terms and conditions."
 )
+FOOTER_DISCLAIMER = (
+    "Disclaimer: All information provided by us and our associated trading names "
+    "through website content, marketing materials, emails, or verbal communication "
+    "is for general reference only. Services are arranged and coordinated by us, and "
+    "delivery may vary based on availability and scope. No guarantees, warranties, or "
+    "representations apply unless expressly stated and agreed with the customer "
+    "invoice and confirmed in writing on site with contractor before starting the job."
+)
 
 AVOID_PATTERNS = [
     r"\bexperts?\b",
@@ -81,6 +89,7 @@ AVOID_PATTERNS = [
     r"\breput(ation|ed|able|e)\b",
     r"\bspecial(ist|ise|ised|ising|ity|izing)\b",
     r"\bknowledge(able)?\b",
+    r"\bknow(ing)?\b",
     r"\bestablish(ed|ment)?\b",
     r"\bfail(s|ing|ure)?\b",
     r"\bquality\b",
@@ -360,8 +369,11 @@ def main() -> int:
                 if not url_exists_on_disk(href):
                     errors.append(f"{url}: broken internal link {href}")
 
-        # Avoid-list wording check outside mandatory ACL note
-        cleaned_text = visible.replace(MANDATORY_PRICE_NOTE, " ")
+        if FOOTER_DISCLAIMER not in visible:
+            errors.append(f"{url}: missing required verbatim footer disclaimer")
+
+        # Avoid-list wording check outside mandatory ACL note & verbatim legal footer disclaimer
+        cleaned_text = visible.replace(MANDATORY_PRICE_NOTE, " ").replace(FOOTER_DISCLAIMER, " ")
         # Exempt exact legal page titles in footer/menu (e.g. Terms & Conditions) while checking prose
         for pat in AVOID_PATTERNS:
             for m in re.finditer(pat, cleaned_text, re.I):
