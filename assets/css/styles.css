@@ -2292,6 +2292,12 @@ summary:focus-visible {
   color: var(--color-border);
 }
 
+@media (min-width: 768px) {
+  .site-footer__bottom {
+    padding-bottom: 5.5rem;
+  }
+}
+
 .site-footer__bottom-inner {
   display: flex;
   flex-wrap: wrap;
