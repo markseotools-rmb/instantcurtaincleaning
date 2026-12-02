@@ -806,7 +806,9 @@ summary:focus-visible {
 }
 
 .home-style-card img {
+  width: 100%;
   aspect-ratio: 16 / 10;
+  object-fit: cover;
 }
 
 .home-style-card[href$="#sheer-voile"] img {
@@ -1526,7 +1528,7 @@ summary:focus-visible {
 }
 
 .grid--2 {
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
 }
 
 .grid--3 {
@@ -2154,6 +2156,7 @@ summary:focus-visible {
   margin: 0;
   display: grid;
   gap: 0.65rem;
+  overflow-wrap: anywhere;
 }
 
 .contact-options {
@@ -2678,6 +2681,12 @@ img {
   border-radius: 50%;
   background-color: var(--color-secondary-decor);
   flex-shrink: 0;
+}
+
+.usp-strip__condition {
+  display: block;
+  color: var(--color-muted);
+  font-weight: 400;
 }
 
 .page-updated {
