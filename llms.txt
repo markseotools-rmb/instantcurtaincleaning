@@ -1,0 +1,30 @@
+# Instant Curtain Cleaning
+
+> Customer-focused Australian curtain cleaning provider focused on onsite curtain steam cleaning for homes and workplaces while fabrics remain hanging on existing tracks and rods.
+
+## Core Pages
+- [Home](https://instantcurtaincleaning.com.au/): Dedicated local team providing onsite curtain steam cleaning with portable steam extraction equipment, eco-friendly products, child-safe solutions, and upfront pricing.
+- [Onsite Curtain Cleaning](https://instantcurtaincleaning.com.au/services/onsite-curtain-cleaning/): Detailed inspection and cleaning steps using advanced technology and techniques for hanging fabrics.
+- [Curtain Types We Clean](https://instantcurtaincleaning.com.au/services/curtain-types/): Assessment guide for sheer and voile, lined curtains, blockout curtains, pleated drapes, eyelet and ring-top headings, and heavier fabrics.
+- [Pricing](https://instantcurtaincleaning.com.au/pricing/): Upfront pricing structure and onsite written quote before work starts* guidance.
+- [How It Works](https://instantcurtaincleaning.com.au/how-it-works/): Five-step onsite visit workflow and window preparation steps.
+- [Gallery](https://instantcurtaincleaning.com.au/gallery/): Filterable before and after images and onsite steam extraction examples by curtain style and Australian state.
+- [Reviews](https://instantcurtaincleaning.com.au/reviews/): Verified CRM customer reviews and testimonials slot.
+- [About Us](https://instantcurtaincleaning.com.au/about-us/): Dedicated professional team overview, service commitment, eco-friendly products, child-safe solutions, and author profile.
+- [FAQs](https://instantcurtaincleaning.com.au/faqs/): Common questions on booking, preparation, same-day booking availability (subject to technician availability, available in selected areas), fabrics, and terms.
+- [Contact & Booking](https://instantcurtaincleaning.com.au/contact/): Online enquiry form and phone contact (485934146).
+- [Blog](https://instantcurtaincleaning.com.au/blog/): Fabric maintenance guides including [How Often Should Curtains Be Cleaned?](https://instantcurtaincleaning.com.au/blog/how-often-should-curtains-be-cleaned/).
+
+## Service Area Directories
+- [All Service Areas](https://instantcurtaincleaning.com.au/curtain-cleaning/): Directory of 2,580 Australian suburbs across 6 state hubs and 40 region hubs.
+- [Victoria](https://instantcurtaincleaning.com.au/curtain-cleaning/vic/)
+- [New South Wales](https://instantcurtaincleaning.com.au/curtain-cleaning/nsw/)
+- [Queensland](https://instantcurtaincleaning.com.au/curtain-cleaning/qld/)
+- [Western Australia](https://instantcurtaincleaning.com.au/curtain-cleaning/wa/)
+- [South Australia](https://instantcurtaincleaning.com.au/curtain-cleaning/sa/)
+- [Australian Capital Territory](https://instantcurtaincleaning.com.au/curtain-cleaning/act/)
+
+## Policies & Terms
+- [Terms and Conditions](https://instantcurtaincleaning.com.au/terms-and-conditions/)
+- [Privacy Policy](https://instantcurtaincleaning.com.au/privacy-policy/)
+- [Booking, Payment, Cancellation & Call-Out Charges](https://instantcurtaincleaning.com.au/payment-condition/)

@@ -1,3 +1,33 @@
+User-agent: Googlebot
+Allow: /
+Disallow: /thank-you/
+Disallow: /style-guide/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /thank-you/
+Disallow: /style-guide/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /thank-you/
+Disallow: /style-guide/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /thank-you/
+Disallow: /style-guide/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /thank-you/
+Disallow: /style-guide/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /thank-you/
+Disallow: /style-guide/
+
 User-agent: *
 Allow: /
 Disallow: /thank-you/
